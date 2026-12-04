@@ -1,4 +1,4 @@
-import {normalize,easternDay,nextReset,scoreGuess,createGame,prefixFor,applyGuess,keyboardMarks,calculateStats,expireRecords} from "./engine.mjs";
+import {normalize,createGuessDictionaries,easternDay,nextReset,scoreGuess,createGame,prefixFor,applyGuess,keyboardMarks,calculateStats,expireRecords} from "./engine.mjs";
 import {playablePool,choosePractice,puzzleFromCalendar} from "./selection.mjs";
 import {copy} from "./i18n.mjs";
 import {createDialogs} from "./dialogs.mjs";
@@ -217,11 +217,11 @@ window.addEventListener("pagehide",()=>save());
 applySettings();message("loading");renderBoard();renderKeyboard();
 async function boot(){
  try{
-  const names=["fr.json","en.json","fr-pool.json","en-pool.json","fr-guesses.json","en-guesses.json","daily-calendar.json"];
+  const names=["fr.json","en.json","fr-pool.json","en-pool.json","fr-guesses.json","en-guesses.json","daily-calendar.json","fr-inflected.json","en-inflected.json"];
   const data=window.MOTMIX_DATA||await Promise.all(names.map(async name=>{const response=await fetch(new URL("../data/"+name,import.meta.url));if(!response.ok)throw new Error("Word asset unavailable");return response.json();}));
   entries=playablePool([...data[2],...data[3]],[...data[0],...data[1]]);
   lookup=new Map(entries.map(e=>[e.lang+":"+normalize(e.word),e]));
-  accepted={fr:new Set(data[4]),en:new Set(data[5])};for(const entry of entries)accepted[entry.lang].add(normalize(entry.word));
+  accepted=createGuessDictionaries({fr:data[4].concat(data[7]),en:data[5].concat(data[8])},entries);
   calendar=data[6];
   if(state.practice&&!entryFor(state.practice))state.practice=null;
   syncDaily();ready=true;setDraft();save();message("");render();timerId=setInterval(tick,250);

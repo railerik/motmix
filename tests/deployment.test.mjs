@@ -14,7 +14,7 @@ function worker(){
  return {store,loaded,offline:()=>offline=true,run:async name=>{const pending=[];listeners[name]({waitUntil:p=>pending.push(p)});await Promise.all(pending);},request:async url=>{let response;const pending=[];listeners.fetch({request:{method:'GET',url,mode:'navigate'},respondWith:p=>response=p,waitUntil:p=>pending.push(p)});const result=await response;await Promise.all(pending);return result;}};
 }
 test('all install assets and manifest URLs work under a GitHub project subpath',async()=>{
- const w=worker();await w.run('install');assert.ok(w.loaded.length>=19);assert.ok(w.loaded.every(url=>url.startsWith(base)));
+ const w=worker();await w.run('install');assert.ok(w.loaded.length>=21);assert.ok(w.loaded.every(url=>url.startsWith(base)));
  const manifest=JSON.parse(fs.readFileSync(new URL('../web/manifest.webmanifest',import.meta.url)));
  for(const href of [manifest.start_url,manifest.scope,...manifest.icons.map(icon=>icon.src)])assert.ok(new URL(href,base).href.startsWith(base));
  for(const icon of manifest.icons)assert.ok(fs.existsSync(new URL('../web/'+icon.src,import.meta.url)));
@@ -28,5 +28,6 @@ test('updating one MotMix deployment preserves other repositories offline caches
 test('offline app and dictionary requests resolve from the cached project subpath',async()=>{
  const w=worker();await w.run('install');await w.run('activate');w.offline();
  assert.equal(await (await w.request(base)).text(),'index.html');assert.equal(await (await w.request(base+'data/fr.json')).text(),'data/fr.json');
+ for(const lang of ['fr','en'])assert.equal(await (await w.request(base+'data/'+lang+'-inflected.json')).text(),'data/'+lang+'-inflected.json');
  assert.equal(await w.request('https://example.github.io/unrelated/'),undefined);
 });

@@ -54,3 +54,7 @@ Each curated regional entry links to the relevant verified alphabetical index. R
 
 The curated answer set is a first editorial selection, not an exhaustive survey of either region. Five-to-ten-letter puzzles use the shorter subset; 11–12-letter entries are for extended practice. All gameplay and meanings work offline once cached. No paid dictionary service, credentials, or live API is required.
 
+
+## Expanded attempts — 4 December 2026
+
+The app now also loads a separate inflected-form dictionary. See [guess-dictionaries.md](guess-dictionaries.md) for sources, licenses, filters and reproduction. Answer restrictions do not apply to attempts. The answer pools and released calendar are unchanged.

@@ -55,3 +55,7 @@ Twelve circular, overly technical, or unhelpfully selected definitions were repl
 After this pass the expanded pool contains 3,974 answers. Production selection using only familiar entries plus the curated list contains 1,608 answers: 1,574 familiar and 34 curated discovery answers. Thus the production selection exceeds 1,200 English answers without depending on automatically selected low-frequency discovery entries. These counts reflect the static snapshot; the game's selected length/language filters can still narrow it.
 
 The reproducible refinement step during development is `work/en-refine.mjs`, run after the two earlier build scripts. This pass is an editorial sample and broad word-list screen, not a claim of exhaustive dictionary proofreading.
+
+## Expanded attempts — 4 December 2026
+
+The app now also loads a separate inflected-form dictionary. See [guess-dictionaries.md](guess-dictionaries.md) for sources, licenses, filters and reproduction. Answer restrictions do not apply to attempts. The answer pools and released calendar are unchanged.

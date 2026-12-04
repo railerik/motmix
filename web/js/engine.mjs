@@ -75,6 +75,12 @@ export function createGame(entry,extra={}) {
   return {answer:normalize(entry.word),lang:entry.lang,guesses:[],status:"playing",...extra};
 }
 export const prefixFor = game => game.answer.length>=7?game.answer[0]:"";
+// The guess dictionary includes inflections and is independent of answer eligibility.
+export function createGuessDictionaries(wordLists,answers=[]) {
+  const dictionaries={fr:new Set(wordLists.fr),en:new Set(wordLists.en)};
+  for(const entry of answers)dictionaries[entry.lang].add(normalize(entry.word));
+  return dictionaries;
+}
 export function validateGuess(game,raw,accepted) {
   if(game.status!=="playing")return "finished";
   const guess=normalize(raw);

@@ -15,7 +15,7 @@ test("each language supports at least 1001 eligible answers with offline meaning
  }
 });
 test("French includes both regions, infinitives and inherent plurals but not ordinary inflections or final É",()=>{
- const guess=new Set(read("fr-guesses.json"));
+ const guess=new Set(entries.filter(e=>e.lang==="fr").map(e=>normalize(e.word)));
  for(const word of ["FINIR","PRENDRE","FORCER","OBSEQUES"])assert.ok(guess.has(word),word);
  for(const word of ["FORCANT","FINISSONS","LIBERTE","BEAUTE","CHATS","CHEVAUX"])assert.ok(!guess.has(word),word);
  assert.ok(entries.filter(e=>e.region==="quebec").length>=30);

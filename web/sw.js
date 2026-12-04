@@ -1,7 +1,7 @@
 const BASE=new URL("./",self.location).href;
 const CACHE_PREFIX="motmix:"+BASE+":";
-const CACHE=CACHE_PREFIX+"20261204-launch";
-const ASSETS=["./","index.html","style.css","icon.svg","icons/icon-192.png","icons/icon-512.png","manifest.webmanifest","js/app.mjs","js/engine.mjs","js/selection.mjs","js/dialogs.mjs","js/i18n.mjs","data/fr.json","data/en.json","data/fr-pool.json","data/en-pool.json","data/fr-guesses.json","data/en-guesses.json","data/daily-calendar.json"];
+const CACHE=CACHE_PREFIX+"20261204-broad-guesses";
+const ASSETS=["./","index.html","style.css","icon.svg","icons/icon-192.png","icons/icon-512.png","manifest.webmanifest","js/app.mjs","js/engine.mjs","js/selection.mjs","js/dialogs.mjs","js/i18n.mjs","data/fr.json","data/en.json","data/fr-pool.json","data/en-pool.json","data/fr-guesses.json","data/en-guesses.json","data/daily-calendar.json","data/fr-inflected.json","data/en-inflected.json"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(asset=>new URL(asset,BASE).href))).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith(CACHE_PREFIX)&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",event=>{

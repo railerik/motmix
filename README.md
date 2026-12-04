@@ -56,9 +56,10 @@ Preserve released Daily calendar dates. Keep the storage key and save format com
 - Daily: 5–10 letters, six attempts, French and English on alternating days.
 - Everyone gets the same Daily, resetting at midnight in America/New_York, including daylight-saving changes.
 - The first letter is given and required at 7+ letters. No first-letter hint for 5–6 letters.
-- Singular/base-form words; all French infinitives are eligible, including FINIR and PRENDRE.
-- No ordinary plural inflections, conjugations or participles. Inherently plural nouns such as OBSÈQUES and SCISSORS are eligible.
-- French words ending in accented É are excluded, including nouns such as LIBERTÉ.
+- Answers use singular/base forms; all French infinitives are eligible, including FINIR and PRENDRE.
+- Answers exclude ordinary plural inflections, conjugations and participles. Inherently plural nouns such as OBSÈQUES and SCISSORS are eligible.
+- French words ending in accented É are excluded as answers, including LIBERTÉ. They remain valid guesses.
+- Guesses use a separate broad dictionary: plurals, conjugations, participles and other dictionary forms are allowed, even when they cannot be answers. The puzzle language, exact length and revealed first letter still apply.
 - Accents are folded for typing; proper spelling is shown after the round. A spelling with an independent eligible noun sense can still be accepted even if it also matches a verb form: FORCE as a noun is one example.
 - Incorrect lengths, invalid words and repeat guesses do not consume attempts.
 - Duplicate-letter feedback accounts for the number of occurrences in the answer.
@@ -81,7 +82,7 @@ Do not regenerate a released Daily calendar casually: that would change schedule
 
 ## Word coverage and meanings
 
-Initial playable pool: **2,868 answers**—**1,260 French** and **1,608 English**. The accepted-guess dictionaries are much broader.
+Initial playable pool: **2,868 answers**—**1,260 French** and **1,608 English**. The accepted-guess dictionaries contain **338,736 French** and **215,869 English** normalized spellings across lengths 5–12, including documented inflections. French coverage combines Lexique with Grammalecte 7.7; English combines WordNet with SCOWL 2026.02.25, including US, UK, Canadian and Australian spellings. These finite snapshots cannot promise every word. The supplementary JSON files, licenses and reproducible build steps are documented in **web/data/licenses/guess-dictionaries.md**.
 
 French editorial content includes **34 Québec** and **33 France** usages. Regional labels describe a characteristic word or meaning, not exclusive geography. Examples and regional notes appear after a round.
 
@@ -91,6 +92,8 @@ All data licenses and attribution accompany the repository in **web/data/license
 - French guess data: Lexique, CC BY-SA 4.0.
 - Adapted French answer data: GPL-3.0-only, with Lexique attribution and FreeDict source included.
 - English source data: Princeton WordNet license.
+- Supplementary French guesses: Grammalecte / Dicollecte, MPL-2.0, in a separate data file.
+- Supplementary English guesses: SCOWL and contributors; full notices are retained in scowl-Copyright.txt.
 
 Keep these notices and source/attribution files with redistributions. These licenses apply to the corresponding dictionary data; no blanket relicensing of unrelated application code is implied.
 

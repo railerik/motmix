@@ -52,3 +52,14 @@ Assessment: suitable for a small public beta after publishing and checking the a
 - This hosted check did not repeat the earlier complete local gameplay tests. Actual phone/tablet hardware, installation and full backup export/import remain to be checked by a player.
 - Future pushes to main automatically run the tests and deploy the site after success. There is no local server left running.
 - Launch follow-up: a documentation-only deployment initially could not see its just-uploaded artifact. Retrying the combined build/deploy job then produced duplicate artifacts. The workflow now separates build and deployment, gives each build attempt a unique package name, and passes that name to deployment. A failed deployment can be retried without uploading the package again.
+
+## Broad accepted guesses — 4 December 2026
+
+- Attempts now use the union of the existing dictionaries and separate Grammalecte 7.7 / SCOWL 2026.02.25 inflected dictionaries: 338,736 French and 215,869 English normalized spellings of 5–12 letters. Plurals, conjugations, participles and French final-É words may be attempts.
+- Answer pools and the frozen Daily calendar are byte-for-byte unchanged. No save format or storage-key change was made.
+- All 28 automated tests pass, including real French/English inflection acceptance, exclusion from answer pools, language/length/first-letter rules, nonsense rejection and offline availability of the new dictionaries.
+- Browser verified CARRIES in Daily and CHATS in French Unlimited. After stopping the task-owned server, reloading restored the saved Daily guess; returning to Unlimited restored CHATS, and FINIS was accepted offline. No browser errors were recorded.
+- Corrected English and French help/error text to distinguish answer rules from allowed guesses.
+- Rebuilt the standalone game (9.29 MiB), passed its JavaScript syntax check, and verified all 21 offline assets exist. Dictionary growth increases the initial download and memory use; actual phone hardware remains a player check.
+- Retained full upstream licenses and documented pinned source archives, hashes and reproducible extraction steps. The MPL French supplement remains separate from Lexique-derived data.
+- Verification used a separate local origin; published player progress was not touched. Task server PID 17624 was stopped, and the QA tab was closed. Screenshot: deliverables/accepted-guesses.jpg on D:.
