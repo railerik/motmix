@@ -51,3 +51,4 @@ Assessment: suitable for a small public beta after publishing and checking the a
 - Saved the live preview in deliverables/published-motmix.jpg on D:; its temporary C: copy was hash-verified and removed.
 - This hosted check did not repeat the earlier complete local gameplay tests. Actual phone/tablet hardware, installation and full backup export/import remain to be checked by a player.
 - Future pushes to main automatically run the tests and deploy the site after success. There is no local server left running.
+- Launch follow-up: a documentation-only deployment initially could not see its just-uploaded artifact. Retrying the combined build/deploy job then produced duplicate artifacts. The workflow now separates build and deployment, gives each build attempt a unique package name, and passes that name to deployment. A failed deployment can be retried without uploading the package again.
