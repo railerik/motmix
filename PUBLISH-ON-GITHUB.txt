@@ -1,26 +1,28 @@
-PUBLISH MOTMIX ON GITHUB PAGES
+MOTMIX IS ONLINE
 
-1. Extract deliverables/MotMix-GitHub.zip.
-2. Create a public GitHub repository (for example, motmix), with main as its branch.
-3. Upload the CONTENTS of the extracted MotMix folder to the repository root.
-   Include .github, web, scripts, tests, package.json and README.md.
-   Do not upload the ZIP itself or nest the whole MotMix folder one level down.
-4. Open repository Settings > Pages > Build and deployment > Source.
-   Select GitHub Actions.
-5. Open Actions > Publish MotMix to GitHub Pages > Run workflow.
-6. When it finishes, use the URL shown by the deployment.
+Play: https://railerik.github.io/motmix/
+Source: https://github.com/railerik/motmix
+Publishing status: https://github.com/railerik/motmix/actions
 
-The workflow runs the automated checks before publishing web/.
-No domain purchase, API key, database or npm installation is needed.
-The source has not been pushed or published yet.
+Open the play link on your computer, phone or tablet. No account is needed to play.
+Progress belongs to each browser/device. Settings can export and restore a backup.
+
+FUTURE UPDATES
+
+1. Edit the project source under web/.
+2. Run: node --test tests/*.test.mjs
+3. Rebuild the standalone copy: node scripts/build-standalone.mjs
+4. Commit the intended changes and push to main.
+5. Check Actions: tests must pass before GitHub Pages publishes the update.
+
+The website keeps the same link. Preserve existing Daily dates and save-data
+compatibility when making changes. work/ and deliverables/ must remain untracked.
+The local project is D:\Codex-Projects\MotMix.
 
 Before inviting everyone, open the live URL on your phone and test one Unlimited
 round, a reload, and Settings > Save a backup / Restore a backup.
-Current automated browser download handling prevented a full backup export/import
-round-trip verification; this should be checked in your regular browser.
+Actual phone installation and a full backup export/import round trip remain
+manual checks; browser automation could not verify those paths completely.
 
-Keep the dictionary credits and licenses included in web/data/licenses/.
-The complete instructions and current limits are in README.md and VERIFICATION.md.
-
-Official GitHub instructions:
-https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+Keep dictionary credits and licenses in web/data/licenses/.
+See README.md and VERIFICATION.md for rules, update steps and known limitations.

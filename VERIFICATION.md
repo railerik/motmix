@@ -41,3 +41,13 @@ Assessment: suitable for a small public beta after publishing and checking the a
 - Actual iPhone/iPad Safari, Android installation and the published HTTPS origin remain to be checked after deployment. Some French entries still have labelled English equivalents rather than full French definitions; vocabulary needs ongoing editorial playtesting.
 - Main preview progress was not changed by these QA games; tests used a separate port.
 - Final browser check passed with the QA server stopped: the /motmix/ site reloaded from its offline cache and restored the French 12-letter practice game. The temporary viewport was reset and the QA tab closed.
+
+## Public GitHub Pages launch — 4 December 2026
+
+- Created the public repository https://github.com/railerik/motmix and uploaded the project source, preserving dictionary licenses and excluding work/ and deliverables/.
+- Enabled GitHub Actions publishing to https://railerik.github.io/motmix/ with HTTPS enforced.
+- The initial deployment passed all 24 automated tests on GitHub's Ubuntu runner and completed successfully: https://github.com/railerik/motmix/actions/runs/47380601383.
+- Opened the actual HTTPS site and verified that the game, dictionaries, Daily language/length and Unlimited controls render. Daily remained unplayed at zero guesses. The live browser error/warning log was empty.
+- Saved the live preview in deliverables/published-motmix.jpg on D:; its temporary C: copy was hash-verified and removed.
+- This hosted check did not repeat the earlier complete local gameplay tests. Actual phone/tablet hardware, installation and full backup export/import remain to be checked by a player.
+- Future pushes to main automatically run the tests and deploy the site after success. There is no local server left running.

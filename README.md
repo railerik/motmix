@@ -2,6 +2,12 @@
 
 A first playable bilingual word game: one shared Daily, relaxed Unlimited, and three-life Quickfire. The name is a working title.
 
+## Play online
+
+**[Play MotMix](https://railerik.github.io/motmix/)** · [Source repository](https://github.com/railerik/motmix) · [Publishing status](https://github.com/railerik/motmix/actions)
+
+The public beta is hosted on GitHub Pages. Open the game link on a computer, phone or tablet. No player login is required.
+
 ## Play immediately
 
 Double-click **Play-MotMix.html**. This self-contained file embeds the game, dictionaries and offline meanings. No installation or running server is needed. It is intended for a desktop browser; use the hosted website for phones/tablets and home-screen installation.
@@ -17,17 +23,33 @@ There are no packages to install. Node.js 22 or newer is needed only for serving
 ## Publish on GitHub Pages
 
 1. Create an empty GitHub repository. A public repository can use GitHub Pages on GitHub Free.
-2. Add this project's files, including the hidden **.github** folder. Exclude **work**, which is scratch material and already ignored.
+2. Add this project's files, including the hidden **.github** folder. Exclude **work** and **deliverables**, which are scratch material and generated packages and are already ignored.
 3. Use **main** as the branch.
 4. In the GitHub repository, open **Settings → Pages → Build and deployment → Source → GitHub Actions**.
 5. Push the files or run **Actions → Publish MotMix to GitHub Pages → Run workflow**.
 6. The workflow tests the game, publishes **web/**, and reports the website address.
 
-No custom domain, API key, backend database, paid dictionary subscription or framework build is required. The website works under a repository subpath, such as a GitHub project Pages address. The repository has not been uploaded or published for you.
+No custom domain, API key, backend database, paid dictionary subscription or framework build is required. The website works under a repository subpath, such as a GitHub project Pages address. The project is published at https://railerik.github.io/motmix/ from the main branch of https://github.com/railerik/motmix.
 
 Official instructions: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 
 After it is hosted, open its HTTPS address on a phone or tablet and use the browser's home-screen/install action. Android browsers may also show the in-game Install button. The site caches its game and dictionaries for offline use.
+
+## Updating the live game
+
+Edit the source under **web/**, run the tests, and rebuild the standalone copy:
+
+~~~sh
+node --test tests/*.test.mjs
+node scripts/build-standalone.mjs
+git add web scripts tests Play-MotMix.html README.md
+git commit -m "Describe the game update"
+git push origin main
+~~~
+
+Include any other intentionally changed project files in the commit. Every push to **main** runs the checks and publishes **web/** automatically after they pass. Follow the run in the repository's **Actions** tab. The public game keeps the same address.
+
+Preserve released Daily calendar dates. Keep the storage key and save format compatible, or supply a migration when changing them, so existing player progress carries forward. Players may need to reload to see an update; offline players receive it after reconnecting.
 
 ## Version-one rules
 
