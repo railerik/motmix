@@ -1,0 +1,11 @@
+{
+  "name": "motmix",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A bilingual daily word game, across languages and across the Atlantic.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

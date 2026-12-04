@@ -1,0 +1,2387 @@
+[
+  {
+    "word": "babiche",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Lanière de peau utilisée pour tresser des objets.",
+    "translation": "rawhide strip",
+    "example": "La raquette est tressée de babiche.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/b"
+  },
+  {
+    "word": "babillard",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Panneau où chacun peut afficher des messages.",
+    "translation": "noticeboard",
+    "example": "Une annonce apparaît sur le babillard.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/b"
+  },
+  {
+    "word": "balado",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Émission audio que l'on écoute à la demande.",
+    "translation": "podcast",
+    "example": "Ce balado raconte une aventure.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/b"
+  },
+  {
+    "word": "balayeuse",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Appareil qui aspire la poussière du sol.",
+    "translation": "vacuum cleaner",
+    "example": "La balayeuse nettoie le tapis.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/b"
+  },
+  {
+    "word": "barachois",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Milieu côtier mêlant lagune, marais et autres habitats.",
+    "translation": "coastal lagoon",
+    "example": "Les oiseaux se rassemblent au barachois.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/b"
+  },
+  {
+    "word": "barbotine",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Boisson glacée composée de glace pilée aromatisée.",
+    "translation": "slush drink",
+    "example": "Une barbotine rafraîchit notre promenade.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/b"
+  },
+  {
+    "word": "cabaret",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Plateau servant à transporter des plats ou des verres.",
+    "translation": "serving tray",
+    "example": "Le cabaret porte deux tasses.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/c"
+  },
+  {
+    "word": "cabochon",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Personne qui agit sans beaucoup de jugement, familièrement.",
+    "translation": "fool",
+    "example": "Quel cabochon a oublié les clés!",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/c"
+  },
+  {
+    "word": "cabouron",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Petite élévation rocheuse isolée dans une plaine.",
+    "translation": "rocky hill",
+    "example": "Le cabouron domine les champs.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/c"
+  },
+  {
+    "word": "cadran",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Réveil, dans un usage familier québécois.",
+    "translation": "alarm clock",
+    "example": "Mon cadran sonne à sept heures.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/c"
+  },
+  {
+    "word": "caléchier",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Personne qui conduit une calèche.",
+    "translation": "carriage driver",
+    "example": "Le caléchier attend près du cheval.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/c"
+  },
+  {
+    "word": "chaudron",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Récipient de cuisine utilisé pour faire cuire les aliments.",
+    "translation": "cooking pot",
+    "example": "La soupe mijote dans le chaudron.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/c"
+  },
+  {
+    "word": "gadelle",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Petite baie en grappe, appelée aussi groseille.",
+    "translation": "currant",
+    "example": "Une gadelle rouge décore le dessert.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/g"
+  },
+  {
+    "word": "gadellier",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Arbuste dont les fruits sont les gadelles.",
+    "translation": "currant bush",
+    "example": "Le gadellier pousse près du jardin.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/g"
+  },
+  {
+    "word": "gadoue",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Neige fondante mêlée de saletés sur les rues.",
+    "translation": "dirty slush",
+    "example": "Mes bottes traversent la gadoue.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/g"
+  },
+  {
+    "word": "galerie",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Plateforme extérieure souvent couverte devant une maison.",
+    "translation": "porch",
+    "example": "Nous prenons le thé sur la galerie.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/g"
+  },
+  {
+    "word": "ganse",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Petite bande maintenant une ceinture sur un vêtement.",
+    "translation": "belt loop",
+    "example": "La ceinture passe dans cette ganse.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/g"
+  },
+  {
+    "word": "garnotte",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Petites pierres employées comme revêtement de sol, familièrement.",
+    "translation": "gravel",
+    "example": "Le chemin est couvert de garnotte.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/g"
+  },
+  {
+    "word": "tabagie",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Boutique vendant notamment tabac, journaux et magazines.",
+    "translation": "tobacconist's shop",
+    "example": "La tabagie reçoit le journal du matin.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/t"
+  },
+  {
+    "word": "tabagiste",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Personne qui tient une tabagie.",
+    "translation": "tobacconist",
+    "example": "Le tabagiste range les magazines.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/t"
+  },
+  {
+    "word": "tablette",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Bloc de feuilles de papier, dans cet usage.",
+    "translation": "writing pad",
+    "example": "Elle note l'adresse sur sa tablette.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/t"
+  },
+  {
+    "word": "téléjournal",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Émission télévisée consacrée aux nouvelles du jour.",
+    "translation": "television news",
+    "example": "Le téléjournal présente la météo.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/t"
+  },
+  {
+    "word": "téléroman",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Feuilleton de télévision suivant des personnages réguliers.",
+    "translation": "television serial",
+    "example": "Le téléroman reprend ce soir.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/t"
+  },
+  {
+    "word": "télésérie",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Suite d'épisodes télévisés formant une même œuvre.",
+    "translation": "television series",
+    "example": "Cette télésérie compte dix épisodes.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/t"
+  },
+  {
+    "word": "pagette",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Petit récepteur portatif servant à recevoir des messages.",
+    "translation": "pager",
+    "example": "La pagette signale un nouveau message.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/p"
+  },
+  {
+    "word": "poudrerie",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Neige que le vent soulève depuis le sol.",
+    "translation": "blowing snow",
+    "example": "La poudrerie cache le chemin.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/p"
+  },
+  {
+    "word": "pourriel",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Message électronique indésirable, souvent publicitaire.",
+    "translation": "spam",
+    "example": "Ce pourriel promet un cadeau.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/p"
+  },
+  {
+    "word": "piastre",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Nom familier donné au dollar canadien.",
+    "translation": "Canadian dollar",
+    "example": "Il me reste une piastre.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/p"
+  },
+  {
+    "word": "prélart",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Revêtement souple et imperméable pour le plancher.",
+    "translation": "floor covering",
+    "example": "Le prélart de la cuisine est bleu.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/p"
+  },
+  {
+    "word": "picosser",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "quebec",
+    "definition": "Agacer quelqu'un par de petites remarques répétées, familièrement.",
+    "translation": "to needle",
+    "example": "Il aime picosser son frère.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes/p"
+  },
+  {
+    "word": "achaler",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "quebec",
+    "definition": "Déranger quelqu'un de façon insistante, familièrement.",
+    "translation": "to pester",
+    "example": "Évite de l'achaler pendant sa lecture.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes"
+  },
+  {
+    "word": "achigan",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Poisson nord-américain d'eau douce apprécié des pêcheurs.",
+    "translation": "bass",
+    "example": "Un achigan nage près du quai.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes"
+  },
+  {
+    "word": "aréna",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Bâtiment abritant une patinoire et des gradins.",
+    "translation": "ice arena",
+    "example": "Le match commence à l'aréna.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes"
+  },
+  {
+    "word": "atoca",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "quebec",
+    "definition": "Autre nom de la canneberge.",
+    "translation": "cranberry",
+    "example": "L'atoca donne une sauce acidulée.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/qu%C3%A9b%C3%A9cismes"
+  },
+  {
+    "word": "bachoter",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "france",
+    "definition": "Préparer rapidement un examen en mémorisant beaucoup.",
+    "translation": "to cram",
+    "example": "Il reste une soirée pour bachoter.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/b"
+  },
+  {
+    "word": "baguenaude",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Promenade sans destination précise, familièrement.",
+    "translation": "aimless stroll",
+    "example": "Notre baguenaude traverse le village.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/b"
+  },
+  {
+    "word": "baguenauder",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "france",
+    "definition": "Se promener tranquillement sans but particulier.",
+    "translation": "to wander",
+    "example": "Nous aimons baguenauder au marché.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/b"
+  },
+  {
+    "word": "baigneur",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Poupée que l'on peut mettre dans l'eau.",
+    "translation": "bathing doll",
+    "example": "L'enfant lave son baigneur.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/b"
+  },
+  {
+    "word": "balaise",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "france",
+    "definition": "Fort et costaud, dans un registre familier.",
+    "translation": "burly",
+    "example": "Ce déménageur est vraiment balaise.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/b"
+  },
+  {
+    "word": "baraka",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Chance favorable, familièrement.",
+    "translation": "good luck",
+    "example": "Elle a eu la baraka.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/b"
+  },
+  {
+    "word": "basket",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Chaussure de sport dans l'usage courant en France.",
+    "translation": "trainer",
+    "example": "Une basket traîne dans l'entrée.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/b"
+  },
+  {
+    "word": "bassiner",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "france",
+    "definition": "Ennuyer quelqu'un avec insistance, familièrement.",
+    "translation": "to bore",
+    "example": "Cette histoire finit par nous bassiner.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/b"
+  },
+  {
+    "word": "beignet",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Pâtisserie préparée en faisant frire une pâte.",
+    "translation": "fritter",
+    "example": "Le beignet est encore tiède.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/b"
+  },
+  {
+    "word": "cabillaud",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Nom de la morue, notamment vendue fraîche.",
+    "translation": "cod",
+    "example": "Le cabillaud accompagne les légumes.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/c"
+  },
+  {
+    "word": "cafarder",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "france",
+    "definition": "Dénoncer quelqu'un, dans un registre familier.",
+    "translation": "to tell on",
+    "example": "Il refuse de cafarder son camarade.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/c"
+  },
+  {
+    "word": "caillasse",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Ensemble de petits cailloux, familièrement.",
+    "translation": "loose stones",
+    "example": "Le sentier traverse la caillasse.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/c"
+  },
+  {
+    "word": "cambrousse",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Campagne éloignée des villes, familièrement.",
+    "translation": "countryside",
+    "example": "Ils passent le week-end à la cambrousse.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/c"
+  },
+  {
+    "word": "catch",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Combat de lutte présenté comme un spectacle.",
+    "translation": "professional wrestling",
+    "example": "Le spectacle de catch attire la foule.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/c"
+  },
+  {
+    "word": "catcheur",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Personne qui pratique le catch.",
+    "translation": "wrestler",
+    "example": "Le catcheur entre sur le ring.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/c"
+  },
+  {
+    "word": "chahuter",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "france",
+    "definition": "Mettre du désordre avec agitation et bruit.",
+    "translation": "to make a racket",
+    "example": "Les élèves commencent à chahuter.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/c"
+  },
+  {
+    "word": "maïeuticien",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Professionnel qui exerce le métier de sage-femme.",
+    "translation": "midwife",
+    "example": "Le maïeuticien accompagne les futurs parents.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/m"
+  },
+  {
+    "word": "malabar",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Homme très fort, familièrement.",
+    "translation": "strongman",
+    "example": "Un malabar soulève la caisse.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/m"
+  },
+  {
+    "word": "manique",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Protection isolante pour saisir un plat chaud.",
+    "translation": "oven mitt",
+    "example": "Prends une manique pour le plat.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/m"
+  },
+  {
+    "word": "marcel",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Maillot sans manches porté près du corps.",
+    "translation": "undershirt",
+    "example": "Il porte un marcel blanc.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/m"
+  },
+  {
+    "word": "marner",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "france",
+    "definition": "Travailler avec beaucoup d'effort, familièrement.",
+    "translation": "to toil",
+    "example": "Il faut marner pour finir ce chantier.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/m"
+  },
+  {
+    "word": "paillasse",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Surface de travail située à côté d'un évier.",
+    "translation": "draining board",
+    "example": "Les verres sèchent sur la paillasse.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/p"
+  },
+  {
+    "word": "palet",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Disque utilisé pour jouer au hockey sur glace.",
+    "translation": "hockey puck",
+    "example": "Le palet glisse vers le but.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/p"
+  },
+  {
+    "word": "paletot",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Gilet de laine, dans cet usage familier.",
+    "translation": "woollen cardigan",
+    "example": "Enfile ton paletot avant de sortir.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/p"
+  },
+  {
+    "word": "pâlichon",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "france",
+    "definition": "Qui a le visage un peu trop pâle.",
+    "translation": "pale",
+    "example": "Il semble pâlichon ce matin.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/p"
+  },
+  {
+    "word": "palombe",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Nom régional du pigeon ramier.",
+    "translation": "wood pigeon",
+    "example": "Une palombe se pose sur la branche.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/p"
+  },
+  {
+    "word": "parcage",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Action de stationner un véhicule à un emplacement.",
+    "translation": "parking",
+    "example": "Le parcage est autorisé ici.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/p"
+  },
+  {
+    "word": "papillon",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Avis de contravention, dans cet usage.",
+    "translation": "parking ticket",
+    "example": "Un papillon attend sur le pare-brise.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/p"
+  },
+  {
+    "word": "sandre",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Poisson d'eau douce proche de la perche.",
+    "translation": "pikeperch",
+    "example": "Le sandre se cache près du fond.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/s"
+  },
+  {
+    "word": "santiag",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Botte de cuir à bout pointu inspirée du style western.",
+    "translation": "cowboy boot",
+    "example": "Une santiag dépasse du carton.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/s"
+  },
+  {
+    "word": "sapinette",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Autre nom donné à l'épinette.",
+    "translation": "spruce",
+    "example": "La sapinette reste verte en hiver.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/s"
+  },
+  {
+    "word": "saucissonner",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "france",
+    "definition": "Manger un repas froid de façon informelle.",
+    "translation": "to snack",
+    "example": "Nous allons saucissonner pendant la pause.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/s"
+  },
+  {
+    "word": "saumonette",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "france",
+    "definition": "Nom commercial de la chair de certains petits requins.",
+    "translation": "small shark meat",
+    "example": "La saumonette se cuisine en sauce.",
+    "source": "https://usito.usherbrooke.ca/index/particularismes/francismes/s"
+  },
+  {
+    "word": "abeille",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Insecte pollinisateur qui peut produire du miel.",
+    "translation": "bee",
+    "example": "Une abeille visite la fleur.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "abricot",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Fruit orangé à noyau et à peau douce.",
+    "translation": "apricot",
+    "example": "Cet abricot est bien mûr.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "acier",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Alliage de fer et de carbone très utilisé.",
+    "translation": "steel",
+    "example": "La lame est en acier.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "adresse",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Indication permettant de trouver un lieu.",
+    "translation": "address",
+    "example": "Note l'adresse sur l'enveloppe.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "aiguille",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petite tige fine utilisée notamment pour coudre.",
+    "translation": "needle",
+    "example": "Le fil traverse l'aiguille.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "alarme",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Signal qui avertit d'un danger ou d'un problème.",
+    "translation": "alarm",
+    "example": "L'alarme résonne dans le bâtiment.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "amande",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Graine comestible contenue dans le fruit de l'amandier.",
+    "translation": "almond",
+    "example": "Une amande décore chaque biscuit.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "ampoule",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Dispositif servant à produire de la lumière.",
+    "translation": "light bulb",
+    "example": "Cette ampoule éclaire le bureau.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "ananas",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Fruit tropical à peau épaisse et chair jaune.",
+    "translation": "pineapple",
+    "example": "Nous partageons un ananas.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "animal",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Être vivant capable de se nourrir de matière organique.",
+    "translation": "animal",
+    "example": "Cet animal vit dans la forêt.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "arbre",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Plante à tronc ligneux qui porte des branches.",
+    "translation": "tree",
+    "example": "Un arbre ombrage le jardin.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "ardoise",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Roche feuilletée servant notamment à couvrir les toits.",
+    "translation": "slate",
+    "example": "Le toit est couvert d'ardoise.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "armoire",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Meuble haut fermé par des portes.",
+    "translation": "wardrobe",
+    "example": "Les draps sont dans l'armoire.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "assiette",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Pièce de vaisselle plate servant à présenter un repas.",
+    "translation": "plate",
+    "example": "Son assiette contient des légumes.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "atelier",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Lieu où l'on fabrique ou répare des objets.",
+    "translation": "workshop",
+    "example": "Le vélo attend dans l'atelier.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "auberge",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petit établissement offrant repas et hébergement.",
+    "translation": "inn",
+    "example": "L'auberge accueille les voyageurs.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "automne",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Saison située entre l'été et l'hiver.",
+    "translation": "autumn",
+    "example": "Les feuilles tombent en automne.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "aventure",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Événement ou expérience comportant de l'imprévu.",
+    "translation": "adventure",
+    "example": "Cette excursion devient une aventure.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "avion",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Appareil à ailes fixes qui se déplace dans les airs.",
+    "translation": "airplane",
+    "example": "L'avion traverse les nuages.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "bagage",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Ensemble des affaires que l'on emporte en voyage.",
+    "translation": "luggage",
+    "example": "Son bagage tient sous le siège.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "balance",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Instrument servant à mesurer une masse.",
+    "translation": "scale",
+    "example": "La balance indique deux kilos.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "baleine",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Grand mammifère marin qui respire de l'air.",
+    "translation": "whale",
+    "example": "Une baleine apparaît au large.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "banane",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Fruit allongé souvent jaune à maturité.",
+    "translation": "banana",
+    "example": "Elle épluche une banane.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "barque",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petite embarcation généralement ouverte.",
+    "translation": "rowboat",
+    "example": "La barque rejoint la rive.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "bassin",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Récipient ou espace aménagé pour contenir de l'eau.",
+    "translation": "basin",
+    "example": "Des poissons nagent dans le bassin.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "bateau",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Construction flottante servant à se déplacer sur l'eau.",
+    "translation": "boat",
+    "example": "Le bateau quitte le port.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "biscuit",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petite pâtisserie généralement cuite et sèche.",
+    "translation": "biscuit",
+    "example": "Un biscuit accompagne mon thé.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "boussole",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Instrument qui indique une direction grâce au magnétisme.",
+    "translation": "compass",
+    "example": "La boussole indique le nord.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "bouton",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petite pièce servant à fermer un vêtement.",
+    "translation": "button",
+    "example": "Un bouton manque à ma veste.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "branche",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Partie d'un arbre qui se développe depuis le tronc.",
+    "translation": "branch",
+    "example": "Un oiseau se pose sur la branche.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "brique",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Bloc de matériau utilisé dans la construction.",
+    "translation": "brick",
+    "example": "Cette brique est rouge.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "bureau",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Meuble sur lequel on écrit ou travaille.",
+    "translation": "desk",
+    "example": "Mon carnet reste sur le bureau.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "cabane",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petite construction simple servant d'abri.",
+    "translation": "hut",
+    "example": "La cabane borde la forêt.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "caillou",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petit fragment de roche.",
+    "translation": "pebble",
+    "example": "Un caillou roule sous ma chaussure.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "canard",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Oiseau aquatique au bec généralement large.",
+    "translation": "duck",
+    "example": "Le canard nage près des roseaux.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "canneberge",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petite baie rouge au goût acidulé.",
+    "translation": "cranberry",
+    "example": "La canneberge colore la sauce.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "carotte",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Racine comestible généralement orange.",
+    "translation": "carrot",
+    "example": "Je coupe une carotte.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "cascade",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Chute d'eau sur une pente ou un escarpement.",
+    "translation": "waterfall",
+    "example": "La cascade résonne entre les rochers.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "cerise",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petit fruit à noyau souvent rouge.",
+    "translation": "cherry",
+    "example": "Une cerise couronne le gâteau.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "chambre",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Pièce destinée notamment au sommeil.",
+    "translation": "bedroom",
+    "example": "La chambre donne sur le jardin.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "chanson",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Composition musicale destinée à être chantée.",
+    "translation": "song",
+    "example": "Cette chanson me rappelle un voyage.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "chapeau",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Accessoire qui couvre la tête.",
+    "translation": "hat",
+    "example": "Son chapeau protège du soleil.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "charbon",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Matière riche en carbone employée comme combustible.",
+    "translation": "coal",
+    "example": "Le charbon chauffe le foyer.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "chemin",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Voie permettant de se déplacer d'un lieu à un autre.",
+    "translation": "path",
+    "example": "Le chemin longe le ruisseau.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "cheval",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Grand mammifère domestique utilisé notamment comme monture.",
+    "translation": "horse",
+    "example": "Le cheval traverse le pré.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "ciseaux",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Instrument à deux lames pour découper.",
+    "translation": "scissors",
+    "example": "Ces ciseaux coupent le papier.",
+    "source": "https://www.lexique.org/",
+    "inherentPlural": true
+  },
+  {
+    "word": "cloche",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Objet creux qui résonne lorsqu'on le frappe.",
+    "translation": "bell",
+    "example": "La cloche annonce midi.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "colline",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Relief arrondi moins élevé qu'une montagne.",
+    "translation": "hill",
+    "example": "Une colline domine le village.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "confiture",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Préparation sucrée obtenue en cuisant des fruits.",
+    "translation": "jam",
+    "example": "La confiture accompagne le pain.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "coton",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Fibre végétale utilisée pour fabriquer du tissu.",
+    "translation": "cotton",
+    "example": "Ce tissu contient du coton.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "couronne",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Ornement circulaire porté sur la tête.",
+    "translation": "crown",
+    "example": "La reine porte une couronne.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "coussin",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Objet rembourré servant d'appui ou de décoration.",
+    "translation": "cushion",
+    "example": "Un coussin repose sur le fauteuil.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "crayon",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Instrument contenant une mine pour écrire ou dessiner.",
+    "translation": "pencil",
+    "example": "Mon crayon dessine une maison.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "cuisine",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Pièce où l'on prépare les repas.",
+    "translation": "kitchen",
+    "example": "La cuisine sent le pain chaud.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "dentelle",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Tissu ajouré formant des motifs fins.",
+    "translation": "lace",
+    "example": "La dentelle borde la nappe.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "diamant",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Pierre très dure composée de carbone.",
+    "translation": "diamond",
+    "example": "Un diamant brille sur la bague.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "drapeau",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Pièce d'étoffe représentant un pays ou un groupe.",
+    "translation": "flag",
+    "example": "Le drapeau flotte au vent.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "écharpe",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Bande de tissu portée autour du cou.",
+    "translation": "scarf",
+    "example": "Mon écharpe me tient chaud.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "éclair",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Brève lumière produite par une décharge électrique.",
+    "translation": "lightning flash",
+    "example": "Un éclair illumine le ciel.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "école",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Lieu consacré à l'enseignement.",
+    "translation": "school",
+    "example": "L'école ouvre à huit heures.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "écran",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Surface sur laquelle s'affichent des images.",
+    "translation": "screen",
+    "example": "L'écran affiche une carte.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "éléphant",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Grand mammifère muni d'une trompe.",
+    "translation": "elephant",
+    "example": "L'éléphant boit au bord du fleuve.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "encre",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Liquide coloré utilisé pour écrire ou imprimer.",
+    "translation": "ink",
+    "example": "L'encre bleue sèche sur la page.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "énergie",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Capacité à produire un effet ou un travail.",
+    "translation": "energy",
+    "example": "Le soleil fournit de l'énergie.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "éponge",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Matière poreuse qui absorbe les liquides.",
+    "translation": "sponge",
+    "example": "Une éponge nettoie la table.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "étoile",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Astre qui produit sa propre lumière.",
+    "translation": "star",
+    "example": "Une étoile apparaît à l'horizon.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "fenêtre",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Ouverture vitrée qui laisse entrer la lumière.",
+    "translation": "window",
+    "example": "La fenêtre donne sur la rue.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "feuille",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Organe végétal généralement plat, souvent vert.",
+    "translation": "leaf",
+    "example": "Une feuille tombe sur le banc.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "ficelle",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Corde fine servant à attacher des objets.",
+    "translation": "string",
+    "example": "La ficelle maintient le paquet.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "flamme",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Partie lumineuse d'une combustion.",
+    "translation": "flame",
+    "example": "La flamme danse dans le foyer.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "fleur",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Organe végétal souvent coloré lié à la reproduction.",
+    "translation": "flower",
+    "example": "Une fleur pousse entre les pierres.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "forêt",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Vaste espace couvert d'arbres.",
+    "translation": "forest",
+    "example": "Le sentier entre dans la forêt.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "fourchette",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Ustensile à dents utilisé pour manger.",
+    "translation": "fork",
+    "example": "La fourchette est près de l'assiette.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "fromage",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Aliment obtenu à partir de lait coagulé.",
+    "translation": "cheese",
+    "example": "Ce fromage accompagne les fruits.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "gâteau",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Préparation sucrée généralement cuite au four.",
+    "translation": "cake",
+    "example": "Le gâteau refroidit sur la table.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "girafe",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Mammifère africain au cou très long.",
+    "translation": "giraffe",
+    "example": "La girafe atteint les feuilles hautes.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "graine",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Structure végétale pouvant donner une nouvelle plante.",
+    "translation": "seed",
+    "example": "Cette graine donnera un tournesol.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "grenouille",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petit amphibien capable de sauter.",
+    "translation": "frog",
+    "example": "Une grenouille plonge dans l'étang.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "guitare",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Instrument à cordes que l'on pince.",
+    "translation": "guitar",
+    "example": "Sa guitare accompagne la chanson.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "horloge",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Appareil servant à indiquer l'heure.",
+    "translation": "clock",
+    "example": "L'horloge avance de cinq minutes.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "jardin",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Terrain où l'on cultive des plantes.",
+    "translation": "garden",
+    "example": "Le jardin fleurit au printemps.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "journal",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Publication régulière présentant des nouvelles.",
+    "translation": "newspaper",
+    "example": "Le journal annonce le festival.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "lampe",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Objet destiné à produire de la lumière.",
+    "translation": "lamp",
+    "example": "La lampe éclaire mon livre.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "lapin",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petit mammifère aux longues oreilles.",
+    "translation": "rabbit",
+    "example": "Le lapin se cache dans l'herbe.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "lettre",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Signe de l'alphabet ou message écrit.",
+    "translation": "letter",
+    "example": "Cette lettre commence par un salut.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "livre",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Ensemble de pages reliées contenant un texte.",
+    "translation": "book",
+    "example": "Ce livre raconte une traversée.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "lumière",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Rayonnement qui permet de voir.",
+    "translation": "light",
+    "example": "La lumière entre par la fenêtre.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "maison",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Bâtiment où l'on habite.",
+    "translation": "house",
+    "example": "La maison possède un petit jardin.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "marteau",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Outil servant à frapper ou à enfoncer des clous.",
+    "translation": "hammer",
+    "example": "Le marteau reste dans la boîte.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "miroir",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Surface qui renvoie une image par réflexion.",
+    "translation": "mirror",
+    "example": "Le miroir reflète la fenêtre.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "montagne",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Relief élevé présentant des pentes importantes.",
+    "translation": "mountain",
+    "example": "La montagne se couvre de neige.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "mouchoir",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petit morceau de tissu ou de papier pour se moucher.",
+    "translation": "handkerchief",
+    "example": "Un mouchoir dépasse de sa poche.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "moulin",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Installation qui transforme une énergie en mouvement.",
+    "translation": "mill",
+    "example": "Le moulin tourne dans le vent.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "musique",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Art d'organiser les sons et les silences.",
+    "translation": "music",
+    "example": "La musique remplit la pièce.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "nuage",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Masse visible de gouttelettes ou de cristaux dans l'air.",
+    "translation": "cloud",
+    "example": "Un nuage cache le soleil.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "oiseau",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Animal à plumes dont beaucoup d'espèces volent.",
+    "translation": "bird",
+    "example": "Un oiseau chante sur le toit.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "orange",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Agrume à peau et à chair souvent orangées.",
+    "translation": "orange",
+    "example": "Une orange complète le déjeuner.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "orage",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Phénomène météorologique avec tonnerre et éclairs.",
+    "translation": "storm",
+    "example": "L'orage approche du village.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "oreiller",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Coussin sur lequel on pose la tête pour dormir.",
+    "translation": "pillow",
+    "example": "Cet oreiller est très doux.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "panier",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Récipient souvent muni d'une anse.",
+    "translation": "basket",
+    "example": "Le panier contient des pommes.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "parapluie",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Accessoire que l'on déploie pour se protéger de la pluie.",
+    "translation": "umbrella",
+    "example": "Mon parapluie reste près de la porte.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "paysage",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Vue d'un espace naturel ou aménagé.",
+    "translation": "landscape",
+    "example": "Le paysage change après la colline.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "piano",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Instrument à clavier dont les marteaux frappent des cordes.",
+    "translation": "piano",
+    "example": "Elle joue du piano le soir.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "pierre",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Fragment ou matière provenant d'une roche.",
+    "translation": "stone",
+    "example": "Cette pierre est lisse.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "plage",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Bande de sable ou de galets au bord de l'eau.",
+    "translation": "beach",
+    "example": "La plage est calme ce matin.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "planète",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Astre qui tourne autour d'une étoile.",
+    "translation": "planet",
+    "example": "Cette planète possède des anneaux.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "plume",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Élément léger qui recouvre le corps d'un oiseau.",
+    "translation": "feather",
+    "example": "Une plume flotte sur l'eau.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "poisson",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Animal aquatique muni de nageoires.",
+    "translation": "fish",
+    "example": "Le poisson nage entre les algues.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "pomme",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Fruit du pommier, généralement rond.",
+    "translation": "apple",
+    "example": "La pomme est rouge et croquante.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "porte",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Ouverture mobile permettant d'entrer dans un lieu.",
+    "translation": "door",
+    "example": "La porte donne sur le couloir.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "printemps",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Saison située entre l'hiver et l'été.",
+    "translation": "spring",
+    "example": "Le jardin se réveille au printemps.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "rivière",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Cours d'eau qui se jette dans un autre cours d'eau.",
+    "translation": "river",
+    "example": "La rivière traverse le village.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "ruisseau",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petit cours d'eau naturel.",
+    "translation": "stream",
+    "example": "Un ruisseau longe le sentier.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "saison",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Chacune des grandes périodes de l'année.",
+    "translation": "season",
+    "example": "Cette saison apporte beaucoup de pluie.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "savon",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Produit utilisé avec de l'eau pour nettoyer.",
+    "translation": "soap",
+    "example": "Le savon mousse dans mes mains.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "soleil",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Étoile autour de laquelle tourne la Terre.",
+    "translation": "sun",
+    "example": "Le soleil réchauffe la terrasse.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "sourire",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Expression du visage marquant souvent la joie.",
+    "translation": "smile",
+    "example": "Un sourire accompagne son salut.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "table",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Meuble comportant une surface horizontale sur des pieds.",
+    "translation": "table",
+    "example": "La table accueille quatre personnes.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "tambour",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Instrument à percussion muni d'une membrane.",
+    "translation": "drum",
+    "example": "Le tambour marque le rythme.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "tapis",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Pièce textile recouvrant une partie du sol.",
+    "translation": "rug",
+    "example": "Un tapis colore le salon.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "tortue",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Reptile dont le corps est protégé par une carapace.",
+    "translation": "turtle",
+    "example": "La tortue avance lentement.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "village",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Petite agglomération d'habitations.",
+    "translation": "village",
+    "example": "Le village borde la rivière.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "violon",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Instrument à cordes généralement joué avec un archet.",
+    "translation": "violin",
+    "example": "Le violon répond au piano.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "visage",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Partie antérieure de la tête humaine.",
+    "translation": "face",
+    "example": "Son visage s'éclaire d'un sourire.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "voiture",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Véhicule routier servant au transport de personnes.",
+    "translation": "car",
+    "example": "La voiture attend près du pont.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "voyage",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Déplacement vers un lieu relativement éloigné.",
+    "translation": "journey",
+    "example": "Notre voyage commence demain.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "obsèques",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Cérémonie organisée à l'occasion d'un décès.",
+    "translation": "funeral",
+    "example": "Les obsèques auront lieu demain.",
+    "source": "https://www.lexique.org/",
+    "inherentPlural": true
+  },
+  {
+    "word": "funérailles",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Cérémonies qui accompagnent la mort d'une personne.",
+    "translation": "funeral rites",
+    "example": "Les funérailles réunissent la famille.",
+    "source": "https://www.lexique.org/",
+    "inherentPlural": true
+  },
+  {
+    "word": "fiançailles",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Engagement réciproque en vue d'un mariage.",
+    "translation": "engagement",
+    "example": "Leurs fiançailles rassemblent les proches.",
+    "source": "https://www.lexique.org/",
+    "inherentPlural": true
+  },
+  {
+    "word": "honoraires",
+    "lang": "fr",
+    "pos": "noun",
+    "region": "common",
+    "definition": "Rémunération reçue par certaines professions libérales.",
+    "translation": "professional fees",
+    "example": "Les honoraires figurent sur la facture.",
+    "source": "https://www.lexique.org/",
+    "inherentPlural": true
+  },
+  {
+    "word": "forcer",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Obliger à agir ou exercer une pression importante.",
+    "translation": "to force",
+    "example": "Il ne faut pas forcer la serrure.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "arroser",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Verser de l'eau sur quelque chose.",
+    "translation": "to water",
+    "example": "Je vais arroser les fleurs.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "annoncer",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Faire connaître une nouvelle.",
+    "translation": "to announce",
+    "example": "Elle veut annoncer son départ.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "finir",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Mener une action jusqu'à son terme.",
+    "translation": "to finish",
+    "example": "Il reste à finir ce dessin.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "prendre",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Saisir quelque chose ou s'en emparer.",
+    "translation": "to take",
+    "example": "Tu peux prendre ce livre.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "apprendre",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Acquérir une connaissance ou une compétence.",
+    "translation": "to learn",
+    "example": "Nous voulons apprendre une chanson.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "attendre",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Rester jusqu'à l'arrivée d'un événement ou d'une personne.",
+    "translation": "to wait",
+    "example": "Il faut attendre le prochain train.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "chanter",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Produire une suite de sons avec la voix.",
+    "translation": "to sing",
+    "example": "Les enfants aiment chanter ensemble.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "choisir",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Retenir une possibilité parmi plusieurs.",
+    "translation": "to choose",
+    "example": "Il faut choisir un chemin.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "comprendre",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Saisir le sens ou le fonctionnement de quelque chose.",
+    "translation": "to understand",
+    "example": "Ce schéma aide à comprendre.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "construire",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Assembler des éléments pour créer un ensemble.",
+    "translation": "to build",
+    "example": "Ils vont construire une cabane.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "courir",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Se déplacer rapidement à pied.",
+    "translation": "to run",
+    "example": "Elle aime courir au parc.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "cueillir",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Détacher un végétal pour le récolter.",
+    "translation": "to pick",
+    "example": "Nous allons cueillir des pommes.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "découvrir",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Trouver ou apprendre quelque chose de nouveau.",
+    "translation": "to discover",
+    "example": "Le voyage permet de découvrir une région.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "dessiner",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Représenter quelque chose par des traits.",
+    "translation": "to draw",
+    "example": "Il veut dessiner un bateau.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "dormir",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Être dans un état naturel de repos.",
+    "translation": "to sleep",
+    "example": "Le chat aime dormir au soleil.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "écrire",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Tracer des signes pour exprimer un message.",
+    "translation": "to write",
+    "example": "Elle souhaite écrire une histoire.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "entendre",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Percevoir un son par l'ouïe.",
+    "translation": "to hear",
+    "example": "On peut entendre la rivière.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "grandir",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Augmenter en taille ou progresser vers l'âge adulte.",
+    "translation": "to grow",
+    "example": "Cette plante commence à grandir.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "marcher",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Se déplacer à pied en prenant appui sur le sol.",
+    "translation": "to walk",
+    "example": "Nous préférons marcher jusqu'au village.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "ouvrir",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Rendre accessible ce qui était fermé.",
+    "translation": "to open",
+    "example": "Tu peux ouvrir la fenêtre.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "partager",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Répartir quelque chose entre plusieurs personnes.",
+    "translation": "to share",
+    "example": "Nous allons partager ce gâteau.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "peindre",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Appliquer de la couleur sur une surface.",
+    "translation": "to paint",
+    "example": "Elle veut peindre le portail.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "recevoir",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Accueillir ou obtenir ce qui est donné ou envoyé.",
+    "translation": "to receive",
+    "example": "Je vais recevoir une lettre.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "réfléchir",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Examiner une idée avec attention.",
+    "translation": "to think",
+    "example": "Prenons le temps de réfléchir.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "réussir",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Atteindre le résultat que l'on souhaitait.",
+    "translation": "to succeed",
+    "example": "Il espère réussir son examen.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "traduire",
+    "lang": "fr",
+    "pos": "verb",
+    "region": "common",
+    "definition": "Exprimer un message dans une autre langue.",
+    "translation": "to translate",
+    "example": "Elle peut traduire ce passage.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "agile",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "Qui se déplace avec aisance et rapidité.",
+    "translation": "agile",
+    "example": "Cet écureuil est agile.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "calme",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "Qui n'est pas agité.",
+    "translation": "calm",
+    "example": "Le lac reste calme.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "curieux",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "Qui désire découvrir ou comprendre.",
+    "translation": "curious",
+    "example": "Cet enfant est curieux.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "drôle",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "Qui provoque le rire.",
+    "translation": "funny",
+    "example": "Ce récit est drôle.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "fragile",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "Qui peut se casser ou s'abîmer facilement.",
+    "translation": "fragile",
+    "example": "Ce vase est fragile.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "heureux",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "Qui éprouve du bonheur.",
+    "translation": "happy",
+    "example": "Il est heureux de revenir.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "immense",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "D'une très grande étendue.",
+    "translation": "immense",
+    "example": "Le paysage semble immense.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "modeste",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "Qui ne cherche pas à se mettre en avant.",
+    "translation": "modest",
+    "example": "Ce champion reste modeste.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "prudent",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "Qui évite les risques inutiles.",
+    "translation": "careful",
+    "example": "Ce conducteur est prudent.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "rapide",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "Qui se déplace ou agit en peu de temps.",
+    "translation": "fast",
+    "example": "Ce train est rapide.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "solide",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "Qui résiste bien aux chocs ou aux efforts.",
+    "translation": "sturdy",
+    "example": "Ce pont paraît solide.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "sonore",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "Qui produit un son net ou puissant.",
+    "translation": "resonant",
+    "example": "Son rire est sonore.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "timide",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "Qui manque d'assurance devant les autres.",
+    "translation": "shy",
+    "example": "Ce garçon est timide.",
+    "source": "https://www.lexique.org/"
+  },
+  {
+    "word": "vaste",
+    "lang": "fr",
+    "pos": "adjective",
+    "region": "common",
+    "definition": "Qui occupe une grande étendue.",
+    "translation": "vast",
+    "example": "Le jardin est vaste.",
+    "source": "https://www.lexique.org/"
+  }
+]

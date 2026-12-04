@@ -1,0 +1,43 @@
+# Verification — 3 December 2026
+
+- 16 automated tests passed.
+- Tests simulate 1,600 Unlimited selections per language and check each against the preceding 1,000 words.
+- Every day of the 3,652-day frozen Daily calendar is checked for 365-day no-repeat history, language alternation, eligible lengths, discovery spacing and regional inclusion.
+- Eastern midnight tests include both daylight-saving transitions.
+- Browser checks: French Daily win, invalid guess without consuming an attempt, duplicate-letter feedback, reload persistence, a 12-letter French Unlimited win, English practice, interface-language switch, AZERTY/QWERTY, colour themes, separate Daily stats, Quickfire skip/life exhaustion and timer expiration.
+- Phone layout inspected at a 390 × 844 viewport, with long words; desktop layout also inspected. Actual iPhone/iPad Safari and Android hardware have not been tested.
+- The task-owned local preview server was stopped. The browser then reloaded the game successfully from its offline cache.
+- Standalone Play-MotMix.html contains embedded assets/data; its generated JavaScript passed a syntax check and contains no external module imports. The automated browser does not permit file URLs, so direct file opening was not browser-tested.
+- All 19 required offline-cache assets exist.
+- GitHub Pages workflow is prepared using current official action versions; it has not run against a GitHub repository yet.
+- Screenshot files are in deliverables/ on D:. Temporary screenshot copies on C: were verified and removed.
+
+## Interface follow-up
+
+- Removed all Result & definition and Share result controls, including sharing from the result dialog.
+- Browser verified that both a Daily win and a six-guess Unlimited loss automatically open the answer and definition.
+- Cleared the original preview's QA games and statistics to leave a fresh Daily board at zero guesses. Follow-up gameplay checks used a separate localhost origin.
+- All 16 automated checks passed again; standalone output rebuilt.
+
+## Achievements — 4 December 2026
+
+- 21 automated checks passed, including earliest unlock dates, future-date exclusion, streak interruptions, 365-win/streak thresholds, bilingual counts, special round criteria and translations.
+- Browser verified all 20 locked badges on the phone layout and historical earned badges on a separate QA origin, including correct dates in English and French.
+- Main preview progress was preserved; no QA games were played on the user's preview.
+- Standalone output rebuilt and GitHub source package updated.
+
+## Pre-launch review — 4 December 2026
+
+Assessment: suitable for a small public beta after publishing and checking the actual HTTPS URL on a phone. Not yet a production deployment sign-off.
+
+- All 24 automated checks pass, including new repository-subpath asset/manifest checks, scoped cache cleanup and offline dictionary delivery.
+- Found and fixed cache cleanup that could delete another MotMix deployment's cache on the same origin. Cache names now include the deployment URL; offline lookups use the current cache.
+- Browser playthrough at /motmix/: invalid guesses cost no attempt; a submitted guess survives reload; a second-guess Daily win automatically opens the definition; statistics show one win and a 2.00 average.
+- Quickfire: a one-minute round starts, each skip loses a life, three skips open the recap, and Daily statistics remain unchanged.
+- French Unlimited at 12 letters and the 360px phone layout were checked without horizontal page overflow. Interface language, AZERTY/QWERTY and colour preference controls were exercised.
+- GitHub action versions and Pages permissions/environment configuration were checked against official GitHub documentation. The workflow has not actually run on GitHub.
+- Standalone module syntax and all offline asset references passed.
+- Backup restore worked in earlier preview reset checks. This pass could not complete a browser download/export/import round trip because the browser automation stalled waiting for the download event; do not treat that path as fully verified.
+- Actual iPhone/iPad Safari, Android installation and the published HTTPS origin remain to be checked after deployment. Some French entries still have labelled English equivalents rather than full French definitions; vocabulary needs ongoing editorial playtesting.
+- Main preview progress was not changed by these QA games; tests used a separate port.
+- Final browser check passed with the QA server stopped: the /motmix/ site reloaded from its offline cache and restored the French 12-letter practice game. The temporary viewport was reset and the QA tab closed.

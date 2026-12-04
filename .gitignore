@@ -1,0 +1,8 @@
+work/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+deliverables/
+.env
+.env.*

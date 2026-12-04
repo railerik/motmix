@@ -1,0 +1,11 @@
+import fs from "node:fs";
+import {playablePool,buildCalendar} from "../web/js/selection.mjs";
+import {normalize} from "../web/js/engine.mjs";
+const read=name=>JSON.parse(fs.readFileSync(new URL("../web/data/"+name,import.meta.url),"utf8").replace(/^\uFEFF/,""));
+const curated=[...read("fr.json"),...read("en.json")];
+const entries=playablePool([...read("fr-pool.json"),...read("en-pool.json")],curated);
+const days=buildCalendar(entries,curated);
+fs.writeFileSync(new URL("../web/data/daily-calendar.json",import.meta.url),JSON.stringify({version:1,start:"2026-01-01",end:"2035-12-31",days}));
+const audit={answers:entries.length,fr:entries.filter(e=>e.lang==="fr").length,en:entries.filter(e=>e.lang==="en").length,days:Object.keys(days).length};
+fs.writeFileSync(new URL("../work/pool-audit.json",import.meta.url),JSON.stringify(audit,null,2));
+console.log(audit);
