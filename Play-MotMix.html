@@ -20,6 +20,8 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 
 .progress-tabs{display:flex;gap:6px;padding:4px;background:#101c2b;border:1px solid var(--border);border-radius:11px;margin:0 0 23px}.progress-tab{flex:1;padding:11px 8px;background:transparent;color:var(--muted);border-radius:7px;font-size:13px;font-weight:650}.progress-tab[aria-pressed=true]{background:#2b4056;color:var(--text)}.achievement-summary{margin:0 0 20px;font-size:13px;color:var(--accent)}.achievement-summary progress{display:block;width:100%;height:7px;border:0;border-radius:10px;overflow:hidden;margin-top:12px;background:#101c2b;accent-color:var(--accent)}.achievement-summary progress::-webkit-progress-bar{background:#101c2b}.achievement-summary progress::-webkit-progress-value{background:var(--accent)}.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.achievement{--medal:#9ba9b8;--medal-rgb:155,169,184;padding:16px 13px;background:#101e2e;border:1px solid var(--border);border-radius:13px;min-width:0}.achievement.earned[data-tier=bronze]{--medal:#e3ad7a;--medal-rgb:227,173,122}.achievement.earned[data-tier=silver]{--medal:#c8ddeb;--medal-rgb:200,221,235}.achievement.earned[data-tier=gold]{--medal:#ffce66;--medal-rgb:255,206,102}.achievement.earned[data-tier=platinum]{--medal:#a9eee3;--medal-rgb:169,238,227}.achievement.earned{border-color:rgba(var(--medal-rgb),.55);background:linear-gradient(145deg,rgba(var(--medal-rgb),.10),transparent 80%),#101e2e}.achievement-top{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:14px}.achievement-icon{display:flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(var(--medal-rgb),.25);background:rgba(var(--medal-rgb),.08);color:var(--medal);font-size:15px;font-weight:750}.earned .achievement-icon{background:rgba(var(--medal-rgb),.18);border-color:var(--medal);box-shadow:0 0 16px rgba(var(--medal-rgb),.08)}.achievement-tier{font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:var(--medal);font-weight:750}.achievement h3{margin:0 0 8px;font-size:14px;line-height:1.35}.achievement.locked h3{color:#afbac8}.achievement-description{font-size:12px;line-height:1.55;color:var(--muted);margin:0;min-height:56px}.achievement-status{font-size:11px;line-height:1.5;margin:12px 0 0;color:var(--medal);font-weight:600}.achievement-progress{margin:6px 0 0;font-size:11px;color:var(--muted)}
 @media(max-width:360px){.achievement-grid{grid-template-columns:1fr}.achievement-description{min-height:0}}
+
+.result-flavor{color:var(--accent);font-size:13px;line-height:1.6;margin:0 0 18px;padding:11px 13px;background:#ffcb6609;border-left:2px solid var(--accent);border-radius:0 7px 7px 0}.result-actions{margin:18px 0}.result-actions .button{flex:1;white-space:normal;min-height:44px}.result-achievements{margin:22px 0}.result-achievements>h3{font-size:13px;margin:0 0 12px;color:var(--accent)}.result-badge-list{display:grid;gap:8px}.result-badge{display:flex;align-items:center;gap:12px;padding:12px}.result-badge .achievement-icon{width:34px;height:34px}.result-badge h4{font-size:13px;line-height:1.5;margin:0 0 3px}.result-badge h4 .achievement-tier{margin-left:6px;white-space:nowrap}.result-badge p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}@media(max-width:420px){.result-actions .button:first-child{flex-basis:100%}.result-actions .button{font-size:12px}}
 </style></head>
 <body><a class="skip" href="#game">Skip to game</a><div class="app-shell">
 <header class="topbar">
@@ -192,7 +194,23 @@ function calculateStats(records,today) {
     average:wins.length?wins.reduce((sum,[,g])=>sum+g.guesses.length,0)/wins.length:null,
     distribution,current,best,perfect,lastChance:wins.filter(([,g])=>g.guesses.length===6).length,fr,en};
 }
+// Pattern awards use scored occurrences, so duplicate letters cannot fake an anagram.
+function roundPatterns(game){
+ const none={perfect:false,shuffle:false,comeback:false,mirror:false};
+ if(game?.status!=="won"||!game.guesses?.length)return none;
+ const rows=game.guesses.map(guess=>scoreGuess(game.answer,guess));
+ const first=game.guesses[0];
+ return {
+  perfect:rows.every(row=>!row.includes("present")),
+  shuffle:rows[0].every(mark=>mark==="present"),
+  comeback:rows.length===2&&rows[0].every(mark=>mark==="absent"),
+  mirror:rows.length>1&&first!==game.answer&&first===[...game.answer].reverse().join("")
+ };
+}
 const ACHIEVEMENTS = [
+  {id:"shuffle",icon:"⇄",tier:"gold",metric:"shuffle",target:1},
+  {id:"comeback",icon:"↗",tier:"gold",metric:"comeback",target:1},
+  {id:"mirror",icon:"↔",tier:"platinum",metric:"mirror",target:1},
   {
     "id": "first",
     "icon": "✧",
@@ -335,7 +353,7 @@ const ACHIEVEMENTS = [
   }
 ];
 function achievementList(records,today=easternDay()) {
-  const metrics={wins:0,one:0,two:0,last:0,perfect:0,short:0,long:0,fr:0,en:0,bilingual:0,streak:0};
+  const metrics={wins:0,one:0,two:0,last:0,perfect:0,short:0,long:0,fr:0,en:0,bilingual:0,streak:0,shuffle:0,comeback:0,mirror:0};
   const unlockedOn={};let run=0,previous=null;
   const history=Object.entries(records).filter(([day])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&day<=today).sort(([a],[b])=>a.localeCompare(b));
   for(const [day,g]of history) {
@@ -347,7 +365,7 @@ function achievementList(records,today=easternDay()) {
     if(g.lang==="fr")metrics.fr++;if(g.lang==="en")metrics.en++;
     metrics.bilingual=Math.min(metrics.fr,metrics.en);
     if(n===1)metrics.one++;if(n===2)metrics.two++;if(n===6)metrics.last++;
-    if(g.guesses.every(guess=>!scoreGuess(g.answer,guess).includes("present")))metrics.perfect++;
+    for(const [pattern,matched] of Object.entries(roundPatterns(g)))if(matched)metrics[pattern]++;
     if(len>=5&&len<=6&&n<=3)metrics.short++;
     if(len>=9&&len<=10&&n<=3)metrics.long++;
     for(const badge of ACHIEVEMENTS)if(metrics[badge.metric]>=badge.target&&!unlockedOn[badge.id])unlockedOn[badge.id]=day;
@@ -628,7 +646,39 @@ const copy = {
     "yearStreakBadge": "Never Miss a Word",
     "yearStreakDetail": "Win the Daily 365 days in a row.",
     "endsHint": "First and last letters given. Fill in the middle.",
-    "lastError": "End with the revealed letter: {letter}."
+    "lastError": "End with the revealed letter: {letter}.",
+    "dailyComplete": "DAILY COMPLETE",
+    "playUnlimited": "Play Unlimited",
+    "viewStats": "View stats",
+    "earnedThisDaily": "Unlocked with this Daily · {n}",
+    "dailyWin1": "First guess. Seriously?",
+    "dailyWin1Line": "One guess out of six. A little bit of magic.",
+    "dailyWin2": "Two guesses. Nicely done.",
+    "dailyWin2Line": "Solved in 2 of 6. You caught on fast.",
+    "dailyWin3": "Sharp detective work.",
+    "dailyWin3Line": "Solved in 3 of 6. Those clues never stood a chance.",
+    "dailyWin4": "Piece by piece.",
+    "dailyWin4Line": "Solved in 4 of 6. You followed the clues and brought it home.",
+    "dailyWin5": "You stayed with it.",
+    "dailyWin5Line": "Solved in 5 of 6. A well-earned win.",
+    "dailyWin6": "Down to the wire!",
+    "dailyWin6Line": "Sixth guess. Last chance. You pulled it off.",
+    "dailyLoss": "This one got away.",
+    "dailyLossLine": "Six guesses, a new word to remember. Tomorrow is a fresh start.",
+    "dailyPerfectRed": "Sea of Red. Right place or ruled out. Not a single yellow.",
+    "dailyPerfectGreen": "Sea of Green. Right place or ruled out. Not a single yellow.",
+    "dailyPerfectNeutral": "Perfect placement. Every matching letter was already in its spot.",
+    "dailyShuffle": "Every letter in your opening guess belonged. Not one was in its place. What a shuffle.",
+    "dailyComeback": "Nothing matched in your first guess. Your second nailed it. What a comeback.",
+    "dailyMirror": "Your opening guess was the answer backwards. A word with a reflection.",
+    "perfectRedBadge": "Sea of Red",
+    "perfectGreenBadge": "Sea of Green",
+    "shuffleBadge": "The Great Shuffle",
+    "shuffleDetail": "Open a Daily with every letter present but misplaced, then win.",
+    "comebackBadge": "Out of Nowhere",
+    "comebackDetail": "Win on guess two after an opening guess with no matching letters.",
+    "mirrorBadge": "Mirror Image",
+    "mirrorDetail": "Open a Daily with the answer spelled backwards, then win."
   },
   "fr": {
     "tagline": "Les mots nous rapprochent.",
@@ -824,12 +874,57 @@ const copy = {
     "yearStreakBadge": "Toujours au rendez-vous",
     "yearStreakDetail": "Gagner le mot du jour 365 jours de suite.",
     "endsHint": "Première et dernière lettres données. Complétez le milieu.",
-    "lastError": "Terminez par la lettre donnée : {letter}."
+    "lastError": "Terminez par la lettre donnée : {letter}.",
+    "dailyComplete": "MOT DU JOUR TERMINÉ",
+    "playUnlimited": "Jouer en illimité",
+    "viewStats": "Voir les stats",
+    "earnedThisDaily": "Débloqués avec ce mot du jour · {n}",
+    "dailyWin1": "Du premier coup. Vraiment ?",
+    "dailyWin1Line": "Un seul essai sur six. Il y a de la magie là-dedans.",
+    "dailyWin2": "Deux essais. Bien joué.",
+    "dailyWin2Line": "Trouvé en 2 essais sur 6. Vous avez vite compris.",
+    "dailyWin3": "Un vrai travail de détective.",
+    "dailyWin3Line": "Trouvé en 3 essais sur 6. Les indices ont parlé.",
+    "dailyWin4": "Pièce par pièce.",
+    "dailyWin4Line": "Trouvé en 4 essais sur 6. Chaque indice vous a rapproché du but.",
+    "dailyWin5": "Vous avez tenu bon.",
+    "dailyWin5Line": "Trouvé en 5 essais sur 6. Une victoire bien méritée.",
+    "dailyWin6": "Juste à temps !",
+    "dailyWin6Line": "Sixième essai. Dernière chance. Et le mot est à vous.",
+    "dailyLoss": "Celui-là vous a échappé.",
+    "dailyLossLine": "Six essais et un nouveau mot à retenir. Demain, une nouvelle chance.",
+    "dailyPerfectRed": "Marée rouge. Bien placé ou éliminé. Pas une seule lettre jaune.",
+    "dailyPerfectGreen": "Marée verte. Bien placé ou éliminé. Pas une seule lettre jaune.",
+    "dailyPerfectNeutral": "Tout à sa place. Chaque lettre trouvée était déjà au bon endroit.",
+    "dailyShuffle": "Toutes les lettres dès le premier essai, mais aucune à sa place. Quel mélange !",
+    "dailyComeback": "Aucune lettre au premier essai. Le mot complet au deuxième. Quel retour !",
+    "dailyMirror": "Votre premier essai était la réponse à l’envers. Un mot et son reflet.",
+    "perfectRedBadge": "Marée rouge",
+    "perfectGreenBadge": "Marée verte",
+    "shuffleBadge": "Le grand mélange",
+    "shuffleDetail": "Commencer un mot du jour avec toutes les lettres présentes mais mal placées, puis gagner.",
+    "comebackBadge": "Sorti de nulle part",
+    "comebackDetail": "Gagner au deuxième essai après une première proposition sans aucune lettre correspondante.",
+    "mirrorBadge": "Effet miroir",
+    "mirrorDetail": "Commencer un mot du jour avec la réponse écrite à l’envers, puis gagner."
   }
 };
 
 const escape=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeLink=value=>{try{const u=new URL(value);return u.protocol==="https:"?escape(u.href):"";}catch{return "";}};
+function resultDetails(game,mode,records={},theme="classic"){
+ if(!game||game.status==="playing")return null;
+ const won=game.status==="won",daily=mode==="daily",n=game.guesses.length;
+ const details={titleKey:won?"won":"lost",messageKey:won?"wonLine":"lostLine",flavorKey:null,badges:[]};
+ if(!daily)return details;
+ details.titleKey=won?"dailyWin"+n:"dailyLoss";
+ details.messageKey=won?"dailyWin"+n+"Line":"dailyLossLine";
+ if(!won)return details;
+ const patterns=roundPatterns(game);
+ details.flavorKey=patterns.mirror?"dailyMirror":patterns.shuffle?"dailyShuffle":patterns.comeback?"dailyComeback":patterns.perfect?(theme==="classic"?"dailyPerfectRed":theme==="green"?"dailyPerfectGreen":"dailyPerfectNeutral"):null;
+ if(/^\d{4}-\d{2}-\d{2}$/.test(game.day||""))details.badges=achievementList({...records,[game.day]:game},game.day).filter(b=>b.unlockedOn===game.day);
+ return details;
+}
 function createDialogs(ctx){
  const modal=document.getElementById("modal"),content=document.getElementById("modal-content");
  const t=ctx.t;
@@ -837,6 +932,7 @@ function createDialogs(ctx){
  const show=(html,kicker="MOTMIX")=>{document.getElementById("modal-kicker").textContent=kicker;content.innerHTML=html;if(!modal.open)modal.showModal();content.scrollTop=0;};
  const on=(id,fn)=>content.querySelector("#"+id)?.addEventListener("click",fn);
  const button=(id,label,kind="primary")=>'<button id="'+id+'" class="button '+kind+'">'+escape(label)+'</button>';
+ const badgeTitle=b=>t(b.id==="perfect"?(ctx.getState().settings.theme==="classic"?"perfectRedBadge":ctx.getState().settings.theme==="green"?"perfectGreenBadge":"perfectBadge"):b.id+"Badge");
  const title=(heading,intro)=>'<h2 class="modal-title">'+escape(heading)+'</h2>'+(intro?'<p class="modal-intro">'+escape(intro)+'</p>':"");
  function definition(entry){
   if(!entry)return "";
@@ -850,14 +946,19 @@ function createDialogs(ctx){
     (source?'<a href="'+source+'" target="_blank" rel="noopener noreferrer">'+escape(t("dictionarySource"))+'</a>':"")+'</div>';
  }
  function result(game,mode){
-  if(!game||game.status==="playing")return;
-  const entry=ctx.entryFor(game),won=game.status==="won";
-  const text=shareText(game,{theme:ctx.getState().settings.theme,mode:t(mode),date:game.day||""});
+  const state=ctx.getState(),details=resultDetails(game,mode,state.daily,state.settings.theme);
+  if(!details)return;
+  const entry=ctx.entryFor(game),won=game.status==="won",daily=mode==="daily";
+  const text=shareText(game,{theme:state.settings.theme,mode:t(mode),date:game.day||""});
   const grid=text.split("\n").slice(2).join("\n");
-  show('<div class="result-icon" aria-hidden="true">'+(won?"✦":"◇")+'</div>'+title(t(won?"won":"lost"),t(won?"wonLine":"lostLine",{n:game.guesses.length}))+
-    '<div class="result-grid" aria-label="'+escape(game.guesses.length+" "+t("attempts"))+'">'+escape(grid)+'</div>'+definition(entry)+
-    '<div class="modal-buttons">'+button("result-next",t(mode==="daily"?"tryUnlimited":"nextWord"))+'</div>',t("definition"));
+  const badges=details.badges.length?'<section class="result-achievements" aria-labelledby="result-earned-title"><h3 id="result-earned-title">'+escape(t("earnedThisDaily",{n:details.badges.length}))+'</h3><div class="result-badge-list">'+details.badges.map(b=>'<article class="achievement earned result-badge" data-tier="'+b.tier+'" data-achievement="'+b.id+'"><span class="achievement-icon" aria-hidden="true">'+escape(b.icon)+'</span><div><h4>'+escape(badgeTitle(b))+' <span class="achievement-tier">'+escape(t(b.tier))+'</span></h4><p>'+escape(t(b.id+"Detail"))+'</p></div></article>').join("")+'</div></section>':"";
+  const actions='<div class="modal-buttons result-actions">'+button("result-next",t(daily?"playUnlimited":"nextWord"))+(daily?button("result-stats",t("viewStats"),"secondary")+button("result-achievements",t("achievements"),"secondary"):"")+'</div>';
+  show('<div class="result-icon" aria-hidden="true">'+(won?"✦":"◇")+'</div>'+title(t(details.titleKey),t(details.messageKey,{n:game.guesses.length}))+
+    (details.flavorKey?'<p class="result-flavor">'+escape(t(details.flavorKey))+'</p>':"")+
+    '<div class="result-grid" aria-label="'+escape(game.guesses.length+" "+t("attempts"))+'">'+escape(grid)+'</div>'+actions+badges+definition(entry),t(daily?"dailyComplete":"definition"));
   on("result-next",()=>{close();ctx.nextPractice();});
+  on("result-stats",()=>{statistics();content.querySelector('#stats-tab').focus();});
+  on("result-achievements",()=>{achievements();content.querySelector('#achievements-tab').focus();});
  }
  function progressNav(active){
   return '<nav class="progress-tabs" aria-label="'+escape(t("progressNav"))+'">'+['stats','achievements'].map(view=>'<button id="'+view+'-tab" class="progress-tab" aria-pressed="'+(view===active)+'">'+escape(t(view==='stats'?'statsTab':'achievements'))+'</button>').join('')+'</nav>';
@@ -882,7 +983,7 @@ function createDialogs(ctx){
    '<div class="achievement-summary"><strong>'+escape(t('unlockedCount',{n:earned,total:badges.length}))+'</strong><progress value="'+earned+'" max="'+badges.length+'" aria-label="'+escape(t('achievements'))+'"></progress></div>'+
    '<div class="achievement-grid">'+badges.map(b=>'<article class="achievement '+(b.unlocked?'earned':'locked')+'" data-tier="'+b.tier+'" data-achievement="'+b.id+'">'+
     '<div class="achievement-top"><span class="achievement-icon" aria-hidden="true">'+escape(b.icon)+'</span><span class="achievement-tier">'+escape(t(b.tier))+'</span></div>'+
-    '<h3>'+escape(t(b.id+'Badge'))+'</h3><p class="achievement-description">'+escape(t(b.id+'Detail'))+'</p>'+
+    '<h3>'+escape(badgeTitle(b))+'</h3><p class="achievement-description">'+escape(t(b.id+'Detail'))+'</p>'+
     (b.unlocked?'<p class="achievement-status"><span aria-hidden="true">✓ </span>'+escape(t('unlockedDate',{date:dateFormat.format(new Date(b.unlockedOn+'T12:00:00Z'))}))+'</p>':'<p class="achievement-status">'+escape(t('locked'))+'</p>'+(b.target>1?'<p class="achievement-progress">'+escape(t('badgeProgress',{n:b.progress,total:b.target}))+'</p>':''))+
     '</article>').join('')+'</div><p class="modal-note">'+escape(t('achievementDateNote'))+'</p>');
   bindProgressNav();

@@ -4,8 +4,8 @@ import {achievementList,ACHIEVEMENTS,dayOffset} from '../web/js/engine.mjs';
 import {copy} from '../web/js/i18n.mjs';
 const win=(answer='APPLE',lang='en',guesses=[answer])=>({answer,lang,guesses,status:'won'});
 const badge=(records,id,today='2027-12-31')=>achievementList(records,today).find(b=>b.id===id);
-test('all 20 achievements are distinct, translated and locked before any Daily wins',()=>{
- assert.equal(ACHIEVEMENTS.length,20);assert.equal(new Set(ACHIEVEMENTS.map(b=>b.id)).size,20);
+test('all 23 achievements are distinct, translated and locked before any Daily wins',()=>{
+ assert.equal(ACHIEVEMENTS.length,23);assert.equal(new Set(ACHIEVEMENTS.map(b=>b.id)).size,23);
  for(const b of achievementList({})){
   assert.equal(b.unlocked,false);assert.equal(b.unlockedOn,null);assert.equal(b.progress,0);
   for(const lang of ['en','fr']){assert.ok(copy[lang][b.id+'Badge']);assert.ok(copy[lang][b.id+'Detail']);assert.ok(copy[lang][b.tier]);}

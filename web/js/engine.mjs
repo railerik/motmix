@@ -147,7 +147,23 @@ export function calculateStats(records,today) {
     average:wins.length?wins.reduce((sum,[,g])=>sum+g.guesses.length,0)/wins.length:null,
     distribution,current,best,perfect,lastChance:wins.filter(([,g])=>g.guesses.length===6).length,fr,en};
 }
+// Pattern awards use scored occurrences, so duplicate letters cannot fake an anagram.
+export function roundPatterns(game){
+ const none={perfect:false,shuffle:false,comeback:false,mirror:false};
+ if(game?.status!=="won"||!game.guesses?.length)return none;
+ const rows=game.guesses.map(guess=>scoreGuess(game.answer,guess));
+ const first=game.guesses[0];
+ return {
+  perfect:rows.every(row=>!row.includes("present")),
+  shuffle:rows[0].every(mark=>mark==="present"),
+  comeback:rows.length===2&&rows[0].every(mark=>mark==="absent"),
+  mirror:rows.length>1&&first!==game.answer&&first===[...game.answer].reverse().join("")
+ };
+}
 export const ACHIEVEMENTS = [
+  {id:"shuffle",icon:"⇄",tier:"gold",metric:"shuffle",target:1},
+  {id:"comeback",icon:"↗",tier:"gold",metric:"comeback",target:1},
+  {id:"mirror",icon:"↔",tier:"platinum",metric:"mirror",target:1},
   {
     "id": "first",
     "icon": "✧",
@@ -290,7 +306,7 @@ export const ACHIEVEMENTS = [
   }
 ];
 export function achievementList(records,today=easternDay()) {
-  const metrics={wins:0,one:0,two:0,last:0,perfect:0,short:0,long:0,fr:0,en:0,bilingual:0,streak:0};
+  const metrics={wins:0,one:0,two:0,last:0,perfect:0,short:0,long:0,fr:0,en:0,bilingual:0,streak:0,shuffle:0,comeback:0,mirror:0};
   const unlockedOn={};let run=0,previous=null;
   const history=Object.entries(records).filter(([day])=>/^\d{4}-\d{2}-\d{2}$/.test(day)&&day<=today).sort(([a],[b])=>a.localeCompare(b));
   for(const [day,g]of history) {
@@ -302,7 +318,7 @@ export function achievementList(records,today=easternDay()) {
     if(g.lang==="fr")metrics.fr++;if(g.lang==="en")metrics.en++;
     metrics.bilingual=Math.min(metrics.fr,metrics.en);
     if(n===1)metrics.one++;if(n===2)metrics.two++;if(n===6)metrics.last++;
-    if(g.guesses.every(guess=>!scoreGuess(g.answer,guess).includes("present")))metrics.perfect++;
+    for(const [pattern,matched] of Object.entries(roundPatterns(g)))if(matched)metrics[pattern]++;
     if(len>=5&&len<=6&&n<=3)metrics.short++;
     if(len>=9&&len<=10&&n<=3)metrics.long++;
     for(const badge of ACHIEVEMENTS)if(metrics[badge.metric]>=badge.target&&!unlockedOn[badge.id])unlockedOn[badge.id]=day;

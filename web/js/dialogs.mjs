@@ -1,6 +1,19 @@
-import {easternDay,calculateStats,achievementList,shareText} from "./engine.mjs";
+import {easternDay,calculateStats,achievementList,roundPatterns,shareText} from "./engine.mjs";
 const escape=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeLink=value=>{try{const u=new URL(value);return u.protocol==="https:"?escape(u.href):"";}catch{return "";}};
+export function resultDetails(game,mode,records={},theme="classic"){
+ if(!game||game.status==="playing")return null;
+ const won=game.status==="won",daily=mode==="daily",n=game.guesses.length;
+ const details={titleKey:won?"won":"lost",messageKey:won?"wonLine":"lostLine",flavorKey:null,badges:[]};
+ if(!daily)return details;
+ details.titleKey=won?"dailyWin"+n:"dailyLoss";
+ details.messageKey=won?"dailyWin"+n+"Line":"dailyLossLine";
+ if(!won)return details;
+ const patterns=roundPatterns(game);
+ details.flavorKey=patterns.mirror?"dailyMirror":patterns.shuffle?"dailyShuffle":patterns.comeback?"dailyComeback":patterns.perfect?(theme==="classic"?"dailyPerfectRed":theme==="green"?"dailyPerfectGreen":"dailyPerfectNeutral"):null;
+ if(/^\d{4}-\d{2}-\d{2}$/.test(game.day||""))details.badges=achievementList({...records,[game.day]:game},game.day).filter(b=>b.unlockedOn===game.day);
+ return details;
+}
 export function createDialogs(ctx){
  const modal=document.getElementById("modal"),content=document.getElementById("modal-content");
  const t=ctx.t;
@@ -8,6 +21,7 @@ export function createDialogs(ctx){
  const show=(html,kicker="MOTMIX")=>{document.getElementById("modal-kicker").textContent=kicker;content.innerHTML=html;if(!modal.open)modal.showModal();content.scrollTop=0;};
  const on=(id,fn)=>content.querySelector("#"+id)?.addEventListener("click",fn);
  const button=(id,label,kind="primary")=>'<button id="'+id+'" class="button '+kind+'">'+escape(label)+'</button>';
+ const badgeTitle=b=>t(b.id==="perfect"?(ctx.getState().settings.theme==="classic"?"perfectRedBadge":ctx.getState().settings.theme==="green"?"perfectGreenBadge":"perfectBadge"):b.id+"Badge");
  const title=(heading,intro)=>'<h2 class="modal-title">'+escape(heading)+'</h2>'+(intro?'<p class="modal-intro">'+escape(intro)+'</p>':"");
  function definition(entry){
   if(!entry)return "";
@@ -21,14 +35,19 @@ export function createDialogs(ctx){
     (source?'<a href="'+source+'" target="_blank" rel="noopener noreferrer">'+escape(t("dictionarySource"))+'</a>':"")+'</div>';
  }
  function result(game,mode){
-  if(!game||game.status==="playing")return;
-  const entry=ctx.entryFor(game),won=game.status==="won";
-  const text=shareText(game,{theme:ctx.getState().settings.theme,mode:t(mode),date:game.day||""});
+  const state=ctx.getState(),details=resultDetails(game,mode,state.daily,state.settings.theme);
+  if(!details)return;
+  const entry=ctx.entryFor(game),won=game.status==="won",daily=mode==="daily";
+  const text=shareText(game,{theme:state.settings.theme,mode:t(mode),date:game.day||""});
   const grid=text.split("\n").slice(2).join("\n");
-  show('<div class="result-icon" aria-hidden="true">'+(won?"✦":"◇")+'</div>'+title(t(won?"won":"lost"),t(won?"wonLine":"lostLine",{n:game.guesses.length}))+
-    '<div class="result-grid" aria-label="'+escape(game.guesses.length+" "+t("attempts"))+'">'+escape(grid)+'</div>'+definition(entry)+
-    '<div class="modal-buttons">'+button("result-next",t(mode==="daily"?"tryUnlimited":"nextWord"))+'</div>',t("definition"));
+  const badges=details.badges.length?'<section class="result-achievements" aria-labelledby="result-earned-title"><h3 id="result-earned-title">'+escape(t("earnedThisDaily",{n:details.badges.length}))+'</h3><div class="result-badge-list">'+details.badges.map(b=>'<article class="achievement earned result-badge" data-tier="'+b.tier+'" data-achievement="'+b.id+'"><span class="achievement-icon" aria-hidden="true">'+escape(b.icon)+'</span><div><h4>'+escape(badgeTitle(b))+' <span class="achievement-tier">'+escape(t(b.tier))+'</span></h4><p>'+escape(t(b.id+"Detail"))+'</p></div></article>').join("")+'</div></section>':"";
+  const actions='<div class="modal-buttons result-actions">'+button("result-next",t(daily?"playUnlimited":"nextWord"))+(daily?button("result-stats",t("viewStats"),"secondary")+button("result-achievements",t("achievements"),"secondary"):"")+'</div>';
+  show('<div class="result-icon" aria-hidden="true">'+(won?"✦":"◇")+'</div>'+title(t(details.titleKey),t(details.messageKey,{n:game.guesses.length}))+
+    (details.flavorKey?'<p class="result-flavor">'+escape(t(details.flavorKey))+'</p>':"")+
+    '<div class="result-grid" aria-label="'+escape(game.guesses.length+" "+t("attempts"))+'">'+escape(grid)+'</div>'+actions+badges+definition(entry),t(daily?"dailyComplete":"definition"));
   on("result-next",()=>{close();ctx.nextPractice();});
+  on("result-stats",()=>{statistics();content.querySelector('#stats-tab').focus();});
+  on("result-achievements",()=>{achievements();content.querySelector('#achievements-tab').focus();});
  }
  function progressNav(active){
   return '<nav class="progress-tabs" aria-label="'+escape(t("progressNav"))+'">'+['stats','achievements'].map(view=>'<button id="'+view+'-tab" class="progress-tab" aria-pressed="'+(view===active)+'">'+escape(t(view==='stats'?'statsTab':'achievements'))+'</button>').join('')+'</nav>';
@@ -53,7 +72,7 @@ export function createDialogs(ctx){
    '<div class="achievement-summary"><strong>'+escape(t('unlockedCount',{n:earned,total:badges.length}))+'</strong><progress value="'+earned+'" max="'+badges.length+'" aria-label="'+escape(t('achievements'))+'"></progress></div>'+
    '<div class="achievement-grid">'+badges.map(b=>'<article class="achievement '+(b.unlocked?'earned':'locked')+'" data-tier="'+b.tier+'" data-achievement="'+b.id+'">'+
     '<div class="achievement-top"><span class="achievement-icon" aria-hidden="true">'+escape(b.icon)+'</span><span class="achievement-tier">'+escape(t(b.tier))+'</span></div>'+
-    '<h3>'+escape(t(b.id+'Badge'))+'</h3><p class="achievement-description">'+escape(t(b.id+'Detail'))+'</p>'+
+    '<h3>'+escape(badgeTitle(b))+'</h3><p class="achievement-description">'+escape(t(b.id+'Detail'))+'</p>'+
     (b.unlocked?'<p class="achievement-status"><span aria-hidden="true">✓ </span>'+escape(t('unlockedDate',{date:dateFormat.format(new Date(b.unlockedOn+'T12:00:00Z'))}))+'</p>':'<p class="achievement-status">'+escape(t('locked'))+'</p>'+(b.target>1?'<p class="achievement-progress">'+escape(t('badgeProgress',{n:b.progress,total:b.target}))+'</p>':''))+
     '</article>').join('')+'</div><p class="modal-note">'+escape(t('achievementDateNote'))+'</p>');
   bindProgressNav();
