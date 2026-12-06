@@ -1,4 +1,4 @@
-import {normalize,createGuessDictionaries,easternDay,nextReset,scoreGuess,createGame,prefixFor,suffixFor,draftLimitFor,guessFromDraft,draftFromPaste,applyGuess,keyboardMarks,calculateStats,expireRecords} from "./engine.mjs";
+import {normalize,createGuessDictionaries,easternDay,nextReset,scoreGuess,createGame,prefixFor,normalizeDraft,draftFromPaste,applyGuess,keyboardMarks,calculateStats,expireRecords} from "./engine.mjs";
 import {playablePool,choosePractice,puzzleFromCalendar} from "./selection.mjs";
 import {createQuickRound,quickfirePool,quickSecondsLeft} from "./quickfire.mjs";
 import {copy} from "./i18n.mjs";
@@ -40,16 +40,16 @@ function renderBoard(){
  const g=game(),answer=g?.answer||"MOTMIX",len=answer.length;
  const board=$("board");board.style.setProperty("--cols",len);board.classList.toggle("long",len>=9);board.innerHTML="";
  board.setAttribute("aria-label",t(mode)+" · "+len+" "+t("letters"));
- const past=g?.guesses||[],rowNow=past.length,prefix=g?prefixFor(g):"",suffix=g?suffixFor(g):"";
+ const past=g?.guesses||[],rowNow=past.length,prefix=g?prefixFor(g):"";
  for(let row=0;row<6;row++){
   const letters=past[row]||(row===rowNow&&g?.status==="playing"?draft:prefix);
   const marks=past[row]?scoreGuess(answer,past[row]):null;
   for(let col=0;col<len;col++){
    const tile=document.createElement("div");tile.className="tile";tile.setAttribute("role","gridcell");
-   const given=col===0?prefix:col===len-1?suffix:"";
+   const given=col===0?prefix:"";
    const letter=marks?letters[col]:given||letters[col]||"";const span=document.createElement("span");span.textContent=letter;tile.append(span);
    if(marks){tile.classList.add(marks[col]);tile.setAttribute("aria-label",letter+" · "+t(marks[col]));}
-   else {if(row>rowNow||g?.status!=="playing")tile.classList.add("future");if(letter)tile.classList.add("filled");if(given)tile.classList.add("given");if(row===rowNow&&col===Math.min(draft.length,g?draftLimitFor(g)-1:len-1)&&g?.status==="playing")tile.classList.add("current");tile.setAttribute("aria-label",(row+1)+", "+(col+1)+(letter?": "+letter:""));}
+   else {if(row>rowNow||g?.status!=="playing")tile.classList.add("future");if(letter)tile.classList.add("filled");if(letter===".")tile.classList.add("placeholder");if(given)tile.classList.add("given");if(row===rowNow&&col===Math.min(draft.length,len-1)&&g?.status==="playing")tile.classList.add("current");tile.setAttribute("aria-label",(row+1)+", "+(col+1)+(letter?": "+(letter==="."?t("blankPlaceholder"):letter):""));}
    if(row===revealRow&&!state.settings.motion&&mode!=="quickfire"){tile.classList.add("reveal");tile.style.setProperty("--i",col);}
    board.append(tile);
   }
@@ -61,11 +61,11 @@ function renderKeyboard(){
  $("keyboard").innerHTML="";
  layout.forEach((letters,row)=>{
   const line=document.createElement("div");line.className="key-row";
-  const keys=[...letters];if(row===2){keys.unshift("Enter");keys.push("Backspace");}
+  const keys=[...letters];if(row===2){keys.unshift("Enter");keys.push(".","Backspace");}
   keys.forEach(key=>{
-   const button=document.createElement("button");button.type="button";button.className="key"+(key.length>1?" wide":"")+(key==="Backspace"?" backspace":"");
+   const button=document.createElement("button");button.type="button";button.className="key"+(key.length>1?" wide":"")+(key==="Backspace"?" backspace":"")+(key==="."?" placeholder-key":"");
    button.dataset.key=key;button.textContent=key==="Enter"?(state.settings.ui==="fr"?"VALIDER":"ENTER"):key==="Backspace"?"⌫":key;
-   button.setAttribute("aria-label",key==="Enter"?(state.settings.ui==="fr"?"Valider le mot":"Submit guess"):key==="Backspace"?(state.settings.ui==="fr"?"Effacer":"Delete letter"):key);
+   button.setAttribute("aria-label",key==="Enter"?(state.settings.ui==="fr"?"Valider le mot":"Submit guess"):key==="Backspace"?(state.settings.ui==="fr"?"Effacer":"Delete letter"):key==="."?t("placeholderKey"):key);
    if(marks[key])button.classList.add(marks[key]);
    button.disabled=!ready||!g||g.status!=="playing"||(mode==="quickfire"&&!quick.active);
    line.append(button);
@@ -81,7 +81,7 @@ function render(){
  $("quick-cover").hidden=mode!=="quickfire"||quick.active;$("quick-start").disabled=quick.active;$("quick-lang").disabled=quick.active;
  $("quick-skip").hidden=mode!=="quickfire"||!quick.active;
  const g=game();$("word-language").textContent=g?(g.lang==="fr"?"FRANÇAIS":"ENGLISH"):"FR / EN";$("word-length").textContent=g?g.answer.length+" "+t("letters"):"";
- $("attempt-meta").textContent=g?g.guesses.length+" / 6 "+t("attempts"):"";$("hint-rule").textContent=g?t(suffixFor(g)?"endsHint":g.answer.length>=7?"firstHint":"shortHint"):"";
+ $("attempt-meta").textContent=g?g.guesses.length+" / 6 "+t("attempts"):"";$("hint-rule").textContent=g?t(mode==="quickfire"?"quickFirstHint":g.answer.length>=7?"firstHint":"shortHint"):"";
  renderBoard();renderKeyboard();renderSidebar();tick();
  if(!daily&&mode==="daily")message("calendarEnd");
 }
@@ -105,7 +105,7 @@ function keyInput(key){
  if(mode==="quickfire"&&Date.now()>=quick.deadline){endQuick("time");return;}
  if(key==="Enter"){submit();return;}
  if(key==="Backspace"){if(draft.length>prefixFor(g).length)draft=draft.slice(0,-1);renderBoard();message("");return;}
- const letter=normalize(key);if(letter.length!==1||draft.length>=draftLimitFor(g))return;
+ const letter=key==="."?".":normalize(key);if(letter.length!==1||draft.length>=g.answer.length)return;
  const prefix=prefixFor(g);
  if(prefix&&draft===prefix&&!prefixSkipped&&letter===prefix){prefixSkipped=true;return;}
  prefixSkipped=true;draft+=letter;message("");renderBoard();
@@ -115,8 +115,8 @@ function beep(won=false){
  try{const AudioContext=window.AudioContext||window.webkitAudioContext;const ctx=new AudioContext();const oscillator=ctx.createOscillator(),gain=ctx.createGain();oscillator.connect(gain);gain.connect(ctx.destination);oscillator.frequency.value=won?660:430;gain.gain.setValueAtTime(.035,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);oscillator.start();oscillator.stop(ctx.currentTime+.13);oscillator.onended=()=>ctx.close();}catch{}
 }
 async function submit(){
- const g=game(),result=applyGuess(g,guessFromDraft(g,draft),accepted[g.lang]);
- if(result.error){message(result.error+"Error",{n:g.answer.length,letter:result.error==="last"?suffixFor(g):prefixFor(g)},true);$("board").classList.remove("shake");void $("board").offsetWidth;$("board").classList.add("shake");return;}
+ const g=game(),result=applyGuess(g,draft,accepted[g.lang]);
+ if(result.error){message(result.error+"Error",{n:g.answer.length,letter:prefixFor(g)},true);$("board").classList.remove("shake");void $("board").offsetWidth;$("board").classList.add("shake");return;}
  busy=true;persistGame(result.game);revealRow=result.game.guesses.length-1;message("");beep(result.game.status==="won");render();
  const reduced=state.settings.motion||matchMedia("(prefers-reduced-motion: reduce)").matches;
  const delay=mode==="quickfire"?0:reduced?0:g.answer.length*95+300;
@@ -133,7 +133,7 @@ function nextQuick(){
  const pool=quickfirePool(entries);
  const chosen=choosePractice(pool,{language:quick.language,history:quick.history,count:0,exclude:daily?[daily.answer]:[]});
  if(!chosen){endQuick("pool");return;}
- quick.game=createGame(chosen,{hintMode:"ends"});quick.history.push({word:normalize(chosen.word),difficulty:chosen.difficulty});setDraft();message("");render();
+ quick.game=createGame(chosen,{hintMode:"first"});quick.history.push({word:normalize(chosen.word),difficulty:chosen.difficulty});setDraft();message("");render();
 }
 function startQuick(){
  if(!ready||quick.active)return;
@@ -188,16 +188,16 @@ $("keyboard").addEventListener("click",event=>{const button=event.target.closest
 document.addEventListener("keydown",event=>{
  if(event.ctrlKey||event.metaKey||event.altKey||$("modal").open||["INPUT","SELECT","TEXTAREA"].includes(event.target.tagName))return;
  if(event.key==="Enter"&&event.target.tagName==="BUTTON"&&!event.target.matches(".key"))return;
- if(event.key==="Enter"||event.key==="Backspace"||(/^[a-zA-ZÀ-ÖØ-öø-ÿ]$/.test(event.key))){event.preventDefault();keyInput(event.key);}
+ if(event.key==="Enter"||event.key==="Backspace"||event.key==="."||(/^[a-zA-ZÀ-ÖØ-öø-ÿ]$/.test(event.key))){event.preventDefault();keyInput(event.key);}
 });
 document.addEventListener("paste",event=>{
  if($("modal").open||busy||!ready)return;
  const g=game();if(!g||g.status!=="playing"||(mode==="quickfire"&&!quick.active))return;
- const word=normalize(event.clipboardData.getData("text"));if(!word)return;
+ const word=normalizeDraft(event.clipboardData.getData("text"));if(!word)return;
  event.preventDefault();
  if(mode==="quickfire"&&Date.now()>=quick.deadline){endQuick("time");return;}
  const pasted=draftFromPaste(g,word);
- if(pasted.error){message(pasted.error+"Error",{n:g.answer.length,letter:pasted.error==="last"?suffixFor(g):prefixFor(g)},true);return;}
+ if(pasted.error){message(pasted.error+"Error",{n:g.answer.length,letter:prefixFor(g)},true);return;}
  draft=pasted.draft;prefixSkipped=true;message("");renderBoard();
 });
 document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>switchMode(button.dataset.mode)));

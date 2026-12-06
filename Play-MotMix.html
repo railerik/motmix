@@ -22,6 +22,8 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 @media(max-width:360px){.achievement-grid{grid-template-columns:1fr}.achievement-description{min-height:0}}
 
 .result-flavor{color:var(--accent);font-size:13px;line-height:1.6;margin:0 0 18px;padding:11px 13px;background:#ffcb6609;border-left:2px solid var(--accent);border-radius:0 7px 7px 0}.result-actions{margin:18px 0}.result-actions .button{flex:1;white-space:normal;min-height:44px}.result-achievements{margin:22px 0}.result-achievements>h3{font-size:13px;margin:0 0 12px;color:var(--accent)}.result-badge-list{display:grid;gap:8px}.result-badge{display:flex;align-items:center;gap:12px;padding:12px}.result-badge .achievement-icon{width:34px;height:34px}.result-badge h4{font-size:13px;line-height:1.5;margin:0 0 3px}.result-badge h4 .achievement-tier{margin-left:6px;white-space:nowrap}.result-badge p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}@media(max-width:420px){.result-actions .button:first-child{flex-basis:100%}.result-actions .button{font-size:12px}}
+
+.key.placeholder-key{font-size:24px}.tile.placeholder span{color:var(--muted)}
 </style></head>
 <body><a class="skip" href="#game">Skip to game</a><div class="app-shell">
 <header class="topbar">
@@ -35,7 +37,7 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 <div id="quick-options" class="mode-options" hidden><label><span data-i18n="language">Language</span><select id="quick-lang"><option value="mixed" data-i18n="mixed">French + English</option><option value="fr">Français</option><option value="en">English</option></select></label><button class="button primary" id="quick-start" data-i18n="startRound">Start round</button></div>
 <div class="board-meta"><div class="word-badges"><span class="language-pill" id="word-language">FRANÇAIS</span><span class="length-pill" id="word-length"></span></div><span class="attempt-meta" id="attempt-meta"></span></div>
 <div id="quick-hud" class="quick-hud" hidden><span id="quick-time" class="timer">5:00</span><span class="life-display" id="quick-lives">♥ ♥ ♥</span><span id="quick-score">0 words</span></div>
-<div id="board-wrap"><div id="board" class="board" role="grid" aria-label="Word puzzle"></div><div id="quick-cover" class="quick-cover" hidden><div class="cover-symbol" aria-hidden="true">ϟ</div><h2 data-i18n="quickReady">Think fast. Find your flow.</h2><p data-i18n="quickIntro">Five minutes. Three lives. 6–8 letters, with both ends revealed.</p></div></div>
+<div id="board-wrap"><div id="board" class="board" role="grid" aria-label="Word puzzle"></div><div id="quick-cover" class="quick-cover" hidden><div class="cover-symbol" aria-hidden="true">ϟ</div><h2 data-i18n="quickReady">Think fast. Find your flow.</h2><p data-i18n="quickIntro">Five minutes. Three lives. 6–8 letters, with the first letter revealed.</p></div></div>
 <p id="game-message" class="game-message" role="status" aria-live="polite"></p><div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
 <div class="below-board"><span id="hint-rule"></span><button id="quick-skip" class="text-button" hidden data-i18n="skipLife">Skip · lose one life</button></div></section>
 <aside class="sidebar"><section class="panel rhythm-panel"><div class="panel-heading"><h2 data-i18n="yourRhythm">Your daily rhythm</h2><span class="tiny-mark" aria-hidden="true">◈</span></div><div class="streak-big"><span id="side-streak">0</span><div><strong data-i18n="dayStreak">day streak</strong><small data-i18n="oneDayAtTime">One day at a time.</small></div></div><div class="mini-stats"><div><strong id="side-average">—</strong><span data-i18n="averageGuesses">avg. guesses</span></div><div><strong id="side-winrate">—</strong><span data-i18n="winRate">win rate</span></div></div><button id="all-stats" class="text-button panel-link" data-i18n="allStats">View all statistics</button></section>
@@ -121,21 +123,15 @@ function dailyPuzzle(day,entries) {
 function createGame(entry,extra={}) {
   return {answer:normalize(entry.word),lang:entry.lang,guesses:[],status:"playing",...extra};
 }
-const prefixFor = game => game.hintMode==="ends"||game.answer.length>=7?game.answer[0]:"";
-const suffixFor = game => game.hintMode==="ends"?game.answer.at(-1):"";
-// Drafts include the given prefix; the fixed suffix stays in its own final tile.
-const draftLimitFor = game => game.answer.length-suffixFor(game).length;
-const guessFromDraft = (game,draft) => draft+suffixFor(game);
+const prefixFor = game => game.hintMode==="first"||game.answer.length>=7?game.answer[0]:"";
+// Keep dots in working drafts; answer and dictionary normalization stays letters-only.
+const normalizeDraft = value => String(value).split(".").map(normalize).join(".");
 function draftFromPaste(game,raw){
- const word=normalize(raw),prefix=prefixFor(game),suffix=suffixFor(game);
- if(suffix&&word.length===game.answer.length){
-  if(!word.startsWith(prefix))return {error:"first"};
-  if(!word.endsWith(suffix))return {error:"last"};
-  return {draft:word.slice(0,-1)};
- }
+ const word=normalizeDraft(raw),prefix=prefixFor(game);
+ if(word.length===game.answer.length&&prefix&&!word.startsWith(prefix))return {error:"first"};
  const draft=prefix&&!word.startsWith(prefix)?prefix+word:word;
- if(suffix&&draft.length>draftLimitFor(game))return {error:"length"};
- return {draft:draft.slice(0,draftLimitFor(game))};
+ if(draft.length>game.answer.length)return {error:"length"};
+ return {draft};
 }
 // The guess dictionary includes inflections and is independent of answer eligibility.
 function createGuessDictionaries(wordLists,answers=[]) {
@@ -145,10 +141,10 @@ function createGuessDictionaries(wordLists,answers=[]) {
 }
 function validateGuess(game,raw,accepted) {
   if(game.status!=="playing")return "finished";
+  if(String(raw).includes("."))return "placeholder";
   const guess=normalize(raw);
   if(guess.length!==game.answer.length)return "length";
   if(prefixFor(game)&&guess[0]!==prefixFor(game))return "first";
-  if(suffixFor(game)&&guess.at(-1)!==suffixFor(game))return "last";
   if(!accepted.has(guess))return "dictionary";
   if(game.guesses.includes(guess))return "repeat";
   return null;
@@ -166,7 +162,6 @@ function keyboardMarks(game) {
     const key=guess[i];if(!result[key]||ranks[mark]>ranks[result[key]])result[key]=mark;
   });
   if(prefixFor(game))result[prefixFor(game)]="correct";
-  if(suffixFor(game))result[suffixFor(game)]="correct";
   return result;
 }
 function expireRecords(records,today) {
@@ -465,7 +460,7 @@ const copy = {
     "duration": "Duration",
     "startRound": "Start round",
     "quickReady": "Think fast. Find your flow.",
-    "quickIntro": "Five minutes. Three lives. 6–8 letters, with both ends revealed.",
+    "quickIntro": "Five minutes. Three lives. 6–8 letters, with the first letter revealed.",
     "skipLife": "Skip · lose one life",
     "yourRhythm": "Your daily rhythm",
     "dayStreak": "day streak",
@@ -560,14 +555,14 @@ const copy = {
     "help": "Six guesses. One word.",
     "helpIntro": "Find the word using the clues from each guess.",
     "help1": "Guess any dictionary word of the shown length in the puzzle’s language, including plurals, conjugated verbs and participles—even if it cannot be an answer.",
-    "help2": "Daily and Unlimited reveal the first letter for 7+ letters. Quickfire uses 6–8 letters and reveals both the first and last. Your guesses must match the given letters.",
+    "help2": "Daily and Unlimited reveal the first letter for 7+ letters. Quickfire uses 6–8 letters and always reveals the first. Your guesses must begin with the given letter; any ending is allowed.",
     "help3": "Answers use base forms: no ordinary plurals, conjugated verbs or participles. Inherently plural nouns are allowed. French words ending in É can be guessed but are never answers.",
     "help4": "Type accents or leave them off: É becomes E and Ç becomes C. The proper spelling appears after the round.",
     "correct": "Right letter, right place",
     "present": "Right letter, another place",
     "absent": "No matching copy left",
     "duplicateHelp": "Letters can repeat. If the answer has one E, only one E in your guess can receive positive feedback.",
-    "helpBottom": "Invalid or repeated guesses do not use an attempt. Type on your keyboard or tap the keys.",
+    "helpBottom": "Invalid or repeated guesses do not use an attempt. Type or tap . to leave a blank while planning a word. Backspace to edit it; replace every dot with a letter before submitting.",
     "wordsTitle": "A word from both shores.",
     "wordsIntro": "Familiar words come first. A little regional colour makes the discoveries worth sharing.",
     "poolAnswers": "possible answers",
@@ -601,7 +596,7 @@ const copy = {
     "cancel": "Cancel",
     "startNew": "Start new word",
     "themeHelp": "The colours change, the clues don't.",
-    "quickRules": "Five minutes per round. Familiar words of 6–8 letters, with first and last letters given. Six tries per word. Failed or skipped words cost a life.",
+    "quickRules": "Five minutes per round. Familiar words of 6–8 letters, with the first letter given. Six tries per word. Failed or skipped words cost a life.",
     "backupConflict": "Restoring replaces this browser's saved games, preferences and history.",
     "chooseFile": "Choose backup file",
     "close": "Close",
@@ -645,8 +640,6 @@ const copy = {
     "threeDetail": "Win the Daily three days in a row.",
     "yearStreakBadge": "Never Miss a Word",
     "yearStreakDetail": "Win the Daily 365 days in a row.",
-    "endsHint": "First and last letters given. Fill in the middle.",
-    "lastError": "End with the revealed letter: {letter}.",
     "dailyComplete": "DAILY COMPLETE",
     "playUnlimited": "Play Unlimited",
     "viewStats": "View stats",
@@ -678,7 +671,11 @@ const copy = {
     "comebackBadge": "Out of Nowhere",
     "comebackDetail": "Win on guess two after an opening guess with no matching letters.",
     "mirrorBadge": "Mirror Image",
-    "mirrorDetail": "Open a Daily with the answer spelled backwards, then win."
+    "mirrorDetail": "Open a Daily with the answer spelled backwards, then win.",
+    "quickFirstHint": "First letter given. Any ending is allowed.",
+    "placeholderKey": "Dot · blank placeholder",
+    "blankPlaceholder": "blank placeholder",
+    "placeholderError": "Replace each dot with a letter before submitting."
   },
   "fr": {
     "tagline": "Les mots nous rapprochent.",
@@ -693,7 +690,7 @@ const copy = {
     "duration": "Durée",
     "startRound": "C'est parti",
     "quickReady": "Visez juste. Pensez vite.",
-    "quickIntro": "Cinq minutes. Trois vies. Des mots de 6 à 8 lettres, avec la première et la dernière données.",
+    "quickIntro": "Cinq minutes. Trois vies. Des mots de 6 à 8 lettres, avec la première donnée.",
     "skipLife": "Passer · perdre une vie",
     "yourRhythm": "Votre rythme quotidien",
     "dayStreak": "jours de suite",
@@ -788,14 +785,14 @@ const copy = {
     "help": "Six essais. Un mot.",
     "helpIntro": "Retrouvez le mot en vous aidant des indices de chaque proposition.",
     "help1": "Proposez un mot du dictionnaire de la bonne longueur et dans la langue indiquée : pluriels, verbes conjugués et participes sont permis, même s’ils ne peuvent pas être la réponse.",
-    "help2": "Le Quotidien et le mode Illimité donnent la première lettre à partir de 7 lettres. Le Chrono utilise des mots de 6 à 8 lettres et donne la première et la dernière. Respectez les lettres données.",
+    "help2": "Le mot du jour et le mode Illimité donnent la première lettre à partir de 7 lettres. Le Chrono utilise des mots de 6 à 8 lettres et donne toujours la première. Respectez cette lettre ; la fin du mot est libre.",
     "help3": "Les réponses sont des formes de base : pas de pluriels ordinaires, de verbes conjugués ni de participes. Les noms naturellement pluriels sont permis. Les mots finissant par É peuvent être proposés, mais jamais choisis comme réponse.",
     "help4": "Tapez avec ou sans accents : É devient E et Ç devient C. L'orthographe exacte apparaît après la partie.",
     "correct": "Bonne lettre, bonne place",
     "present": "Bonne lettre, autre place",
     "absent": "Aucune occurrence disponible",
     "duplicateHelp": "Une lettre peut se répéter. S'il n'y a qu'un E dans la réponse, un seul E de votre proposition peut recevoir un indice positif.",
-    "helpBottom": "Les propositions invalides ou déjà essayées ne coûtent aucun essai. Utilisez votre clavier ou les touches à l'écran.",
+    "helpBottom": "Les propositions invalides ou déjà essayées ne coûtent aucun essai. Tapez ou touchez . pour laisser une case à compléter. Effacez pour la modifier ; remplacez tous les points par des lettres avant de valider.",
     "wordsTitle": "Des mots des deux rives.",
     "wordsIntro": "Des mots familiers avant tout. Une touche régionale pour le plaisir de la découverte.",
     "poolAnswers": "réponses possibles",
@@ -829,7 +826,7 @@ const copy = {
     "cancel": "Annuler",
     "startNew": "Nouveau mot",
     "themeHelp": "Les couleurs changent, les indices restent.",
-    "quickRules": "Cinq minutes par partie. Des mots familiers de 6 à 8 lettres, avec la première et la dernière données. Six essais par mot. Chaque mot raté ou passé coûte une vie.",
+    "quickRules": "Cinq minutes par partie. Des mots familiers de 6 à 8 lettres, avec la première donnée. Six essais par mot. Chaque mot raté ou passé coûte une vie.",
     "backupConflict": "L'importation remplace les parties, les préférences et l'historique de ce navigateur.",
     "chooseFile": "Choisir une sauvegarde",
     "close": "Fermer",
@@ -873,8 +870,6 @@ const copy = {
     "threeDetail": "Gagner le mot du jour trois jours de suite.",
     "yearStreakBadge": "Toujours au rendez-vous",
     "yearStreakDetail": "Gagner le mot du jour 365 jours de suite.",
-    "endsHint": "Première et dernière lettres données. Complétez le milieu.",
-    "lastError": "Terminez par la lettre donnée : {letter}.",
     "dailyComplete": "MOT DU JOUR TERMINÉ",
     "playUnlimited": "Jouer en illimité",
     "viewStats": "Voir les stats",
@@ -906,7 +901,11 @@ const copy = {
     "comebackBadge": "Sorti de nulle part",
     "comebackDetail": "Gagner au deuxième essai après une première proposition sans aucune lettre correspondante.",
     "mirrorBadge": "Effet miroir",
-    "mirrorDetail": "Commencer un mot du jour avec la réponse écrite à l’envers, puis gagner."
+    "mirrorDetail": "Commencer un mot du jour avec la réponse écrite à l’envers, puis gagner.",
+    "quickFirstHint": "Première lettre donnée. La fin du mot est libre.",
+    "placeholderKey": "Point · case à compléter",
+    "blankPlaceholder": "case à compléter",
+    "placeholderError": "Remplacez chaque point par une lettre avant de valider."
   }
 };
 
@@ -1069,16 +1068,16 @@ function renderBoard(){
  const g=game(),answer=g?.answer||"MOTMIX",len=answer.length;
  const board=$("board");board.style.setProperty("--cols",len);board.classList.toggle("long",len>=9);board.innerHTML="";
  board.setAttribute("aria-label",t(mode)+" · "+len+" "+t("letters"));
- const past=g?.guesses||[],rowNow=past.length,prefix=g?prefixFor(g):"",suffix=g?suffixFor(g):"";
+ const past=g?.guesses||[],rowNow=past.length,prefix=g?prefixFor(g):"";
  for(let row=0;row<6;row++){
   const letters=past[row]||(row===rowNow&&g?.status==="playing"?draft:prefix);
   const marks=past[row]?scoreGuess(answer,past[row]):null;
   for(let col=0;col<len;col++){
    const tile=document.createElement("div");tile.className="tile";tile.setAttribute("role","gridcell");
-   const given=col===0?prefix:col===len-1?suffix:"";
+   const given=col===0?prefix:"";
    const letter=marks?letters[col]:given||letters[col]||"";const span=document.createElement("span");span.textContent=letter;tile.append(span);
    if(marks){tile.classList.add(marks[col]);tile.setAttribute("aria-label",letter+" · "+t(marks[col]));}
-   else {if(row>rowNow||g?.status!=="playing")tile.classList.add("future");if(letter)tile.classList.add("filled");if(given)tile.classList.add("given");if(row===rowNow&&col===Math.min(draft.length,g?draftLimitFor(g)-1:len-1)&&g?.status==="playing")tile.classList.add("current");tile.setAttribute("aria-label",(row+1)+", "+(col+1)+(letter?": "+letter:""));}
+   else {if(row>rowNow||g?.status!=="playing")tile.classList.add("future");if(letter)tile.classList.add("filled");if(letter===".")tile.classList.add("placeholder");if(given)tile.classList.add("given");if(row===rowNow&&col===Math.min(draft.length,len-1)&&g?.status==="playing")tile.classList.add("current");tile.setAttribute("aria-label",(row+1)+", "+(col+1)+(letter?": "+(letter==="."?t("blankPlaceholder"):letter):""));}
    if(row===revealRow&&!state.settings.motion&&mode!=="quickfire"){tile.classList.add("reveal");tile.style.setProperty("--i",col);}
    board.append(tile);
   }
@@ -1090,11 +1089,11 @@ function renderKeyboard(){
  $("keyboard").innerHTML="";
  layout.forEach((letters,row)=>{
   const line=document.createElement("div");line.className="key-row";
-  const keys=[...letters];if(row===2){keys.unshift("Enter");keys.push("Backspace");}
+  const keys=[...letters];if(row===2){keys.unshift("Enter");keys.push(".","Backspace");}
   keys.forEach(key=>{
-   const button=document.createElement("button");button.type="button";button.className="key"+(key.length>1?" wide":"")+(key==="Backspace"?" backspace":"");
+   const button=document.createElement("button");button.type="button";button.className="key"+(key.length>1?" wide":"")+(key==="Backspace"?" backspace":"")+(key==="."?" placeholder-key":"");
    button.dataset.key=key;button.textContent=key==="Enter"?(state.settings.ui==="fr"?"VALIDER":"ENTER"):key==="Backspace"?"⌫":key;
-   button.setAttribute("aria-label",key==="Enter"?(state.settings.ui==="fr"?"Valider le mot":"Submit guess"):key==="Backspace"?(state.settings.ui==="fr"?"Effacer":"Delete letter"):key);
+   button.setAttribute("aria-label",key==="Enter"?(state.settings.ui==="fr"?"Valider le mot":"Submit guess"):key==="Backspace"?(state.settings.ui==="fr"?"Effacer":"Delete letter"):key==="."?t("placeholderKey"):key);
    if(marks[key])button.classList.add(marks[key]);
    button.disabled=!ready||!g||g.status!=="playing"||(mode==="quickfire"&&!quick.active);
    line.append(button);
@@ -1110,7 +1109,7 @@ function render(){
  $("quick-cover").hidden=mode!=="quickfire"||quick.active;$("quick-start").disabled=quick.active;$("quick-lang").disabled=quick.active;
  $("quick-skip").hidden=mode!=="quickfire"||!quick.active;
  const g=game();$("word-language").textContent=g?(g.lang==="fr"?"FRANÇAIS":"ENGLISH"):"FR / EN";$("word-length").textContent=g?g.answer.length+" "+t("letters"):"";
- $("attempt-meta").textContent=g?g.guesses.length+" / 6 "+t("attempts"):"";$("hint-rule").textContent=g?t(suffixFor(g)?"endsHint":g.answer.length>=7?"firstHint":"shortHint"):"";
+ $("attempt-meta").textContent=g?g.guesses.length+" / 6 "+t("attempts"):"";$("hint-rule").textContent=g?t(mode==="quickfire"?"quickFirstHint":g.answer.length>=7?"firstHint":"shortHint"):"";
  renderBoard();renderKeyboard();renderSidebar();tick();
  if(!daily&&mode==="daily")message("calendarEnd");
 }
@@ -1134,7 +1133,7 @@ function keyInput(key){
  if(mode==="quickfire"&&Date.now()>=quick.deadline){endQuick("time");return;}
  if(key==="Enter"){submit();return;}
  if(key==="Backspace"){if(draft.length>prefixFor(g).length)draft=draft.slice(0,-1);renderBoard();message("");return;}
- const letter=normalize(key);if(letter.length!==1||draft.length>=draftLimitFor(g))return;
+ const letter=key==="."?".":normalize(key);if(letter.length!==1||draft.length>=g.answer.length)return;
  const prefix=prefixFor(g);
  if(prefix&&draft===prefix&&!prefixSkipped&&letter===prefix){prefixSkipped=true;return;}
  prefixSkipped=true;draft+=letter;message("");renderBoard();
@@ -1144,8 +1143,8 @@ function beep(won=false){
  try{const AudioContext=window.AudioContext||window.webkitAudioContext;const ctx=new AudioContext();const oscillator=ctx.createOscillator(),gain=ctx.createGain();oscillator.connect(gain);gain.connect(ctx.destination);oscillator.frequency.value=won?660:430;gain.gain.setValueAtTime(.035,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);oscillator.start();oscillator.stop(ctx.currentTime+.13);oscillator.onended=()=>ctx.close();}catch{}
 }
 async function submit(){
- const g=game(),result=applyGuess(g,guessFromDraft(g,draft),accepted[g.lang]);
- if(result.error){message(result.error+"Error",{n:g.answer.length,letter:result.error==="last"?suffixFor(g):prefixFor(g)},true);$("board").classList.remove("shake");void $("board").offsetWidth;$("board").classList.add("shake");return;}
+ const g=game(),result=applyGuess(g,draft,accepted[g.lang]);
+ if(result.error){message(result.error+"Error",{n:g.answer.length,letter:prefixFor(g)},true);$("board").classList.remove("shake");void $("board").offsetWidth;$("board").classList.add("shake");return;}
  busy=true;persistGame(result.game);revealRow=result.game.guesses.length-1;message("");beep(result.game.status==="won");render();
  const reduced=state.settings.motion||matchMedia("(prefers-reduced-motion: reduce)").matches;
  const delay=mode==="quickfire"?0:reduced?0:g.answer.length*95+300;
@@ -1162,7 +1161,7 @@ function nextQuick(){
  const pool=quickfirePool(entries);
  const chosen=choosePractice(pool,{language:quick.language,history:quick.history,count:0,exclude:daily?[daily.answer]:[]});
  if(!chosen){endQuick("pool");return;}
- quick.game=createGame(chosen,{hintMode:"ends"});quick.history.push({word:normalize(chosen.word),difficulty:chosen.difficulty});setDraft();message("");render();
+ quick.game=createGame(chosen,{hintMode:"first"});quick.history.push({word:normalize(chosen.word),difficulty:chosen.difficulty});setDraft();message("");render();
 }
 function startQuick(){
  if(!ready||quick.active)return;
@@ -1217,16 +1216,16 @@ $("keyboard").addEventListener("click",event=>{const button=event.target.closest
 document.addEventListener("keydown",event=>{
  if(event.ctrlKey||event.metaKey||event.altKey||$("modal").open||["INPUT","SELECT","TEXTAREA"].includes(event.target.tagName))return;
  if(event.key==="Enter"&&event.target.tagName==="BUTTON"&&!event.target.matches(".key"))return;
- if(event.key==="Enter"||event.key==="Backspace"||(/^[a-zA-ZÀ-ÖØ-öø-ÿ]$/.test(event.key))){event.preventDefault();keyInput(event.key);}
+ if(event.key==="Enter"||event.key==="Backspace"||event.key==="."||(/^[a-zA-ZÀ-ÖØ-öø-ÿ]$/.test(event.key))){event.preventDefault();keyInput(event.key);}
 });
 document.addEventListener("paste",event=>{
  if($("modal").open||busy||!ready)return;
  const g=game();if(!g||g.status!=="playing"||(mode==="quickfire"&&!quick.active))return;
- const word=normalize(event.clipboardData.getData("text"));if(!word)return;
+ const word=normalizeDraft(event.clipboardData.getData("text"));if(!word)return;
  event.preventDefault();
  if(mode==="quickfire"&&Date.now()>=quick.deadline){endQuick("time");return;}
  const pasted=draftFromPaste(g,word);
- if(pasted.error){message(pasted.error+"Error",{n:g.answer.length,letter:pasted.error==="last"?suffixFor(g):prefixFor(g)},true);return;}
+ if(pasted.error){message(pasted.error+"Error",{n:g.answer.length,letter:prefixFor(g)},true);return;}
  draft=pasted.draft;prefixSkipped=true;message("");renderBoard();
 });
 document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>switchMode(button.dataset.mode)));

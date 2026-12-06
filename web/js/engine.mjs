@@ -74,21 +74,15 @@ export function dailyPuzzle(day,entries) {
 export function createGame(entry,extra={}) {
   return {answer:normalize(entry.word),lang:entry.lang,guesses:[],status:"playing",...extra};
 }
-export const prefixFor = game => game.hintMode==="ends"||game.answer.length>=7?game.answer[0]:"";
-export const suffixFor = game => game.hintMode==="ends"?game.answer.at(-1):"";
-// Drafts include the given prefix; the fixed suffix stays in its own final tile.
-export const draftLimitFor = game => game.answer.length-suffixFor(game).length;
-export const guessFromDraft = (game,draft) => draft+suffixFor(game);
+export const prefixFor = game => game.hintMode==="first"||game.answer.length>=7?game.answer[0]:"";
+// Keep dots in working drafts; answer and dictionary normalization stays letters-only.
+export const normalizeDraft = value => String(value).split(".").map(normalize).join(".");
 export function draftFromPaste(game,raw){
- const word=normalize(raw),prefix=prefixFor(game),suffix=suffixFor(game);
- if(suffix&&word.length===game.answer.length){
-  if(!word.startsWith(prefix))return {error:"first"};
-  if(!word.endsWith(suffix))return {error:"last"};
-  return {draft:word.slice(0,-1)};
- }
+ const word=normalizeDraft(raw),prefix=prefixFor(game);
+ if(word.length===game.answer.length&&prefix&&!word.startsWith(prefix))return {error:"first"};
  const draft=prefix&&!word.startsWith(prefix)?prefix+word:word;
- if(suffix&&draft.length>draftLimitFor(game))return {error:"length"};
- return {draft:draft.slice(0,draftLimitFor(game))};
+ if(draft.length>game.answer.length)return {error:"length"};
+ return {draft};
 }
 // The guess dictionary includes inflections and is independent of answer eligibility.
 export function createGuessDictionaries(wordLists,answers=[]) {
@@ -98,10 +92,10 @@ export function createGuessDictionaries(wordLists,answers=[]) {
 }
 export function validateGuess(game,raw,accepted) {
   if(game.status!=="playing")return "finished";
+  if(String(raw).includes("."))return "placeholder";
   const guess=normalize(raw);
   if(guess.length!==game.answer.length)return "length";
   if(prefixFor(game)&&guess[0]!==prefixFor(game))return "first";
-  if(suffixFor(game)&&guess.at(-1)!==suffixFor(game))return "last";
   if(!accepted.has(guess))return "dictionary";
   if(game.guesses.includes(guess))return "repeat";
   return null;
@@ -119,7 +113,6 @@ export function keyboardMarks(game) {
     const key=guess[i];if(!result[key]||ranks[mark]>ranks[result[key]])result[key]=mark;
   });
   if(prefixFor(game))result[prefixFor(game)]="correct";
-  if(suffixFor(game))result[suffixFor(game)]="correct";
   return result;
 }
 export function expireRecords(records,today) {

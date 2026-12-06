@@ -65,7 +65,7 @@ Preserve released Daily calendar dates. Keep the storage key and save format com
 - Duplicate-letter feedback accounts for the number of occurrences in the answer.
 - The answer and definition open automatically after a win or loss. There are no Result & definition or Share result buttons. Quickfire collects definitions in its end-of-round recap.
 - Unlimited: French, English or mixed, lengths 5–12.
-- Quickfire: five minutes, three lives, six tries per word, 6–8-letter familiar answers. The first and last letters are given and fixed; type the middle letters or the full word. A failure or skip loses a life. The timer continues when the tab is backgrounded. No long tile animation consumes round time.
+- Quickfire: five minutes, three lives, six tries per word, 6–8-letter familiar answers. Only the first letter is given and fixed, including at six letters; guesses can use any ending. A failure or skip loses a life. The timer continues when the tab is backgrounded. No long tile animation consumes round time.
 - Daily stats include win rate, average guesses **on wins**, streaks and guess distribution. Practice and Quickfire do not change them.
 - Missing a day or losing breaks the streak. A started unfinished Daily expires as a loss at the next Eastern midnight.
 - Statistics includes an Achievements tab with 23 Daily-only badges, bronze/silver/gold/platinum tiers, locked previews, milestone progress and the first unlock date. Dates are reconstructed from saved Daily history (Eastern calendar dates), so existing games and backups receive credit. Earned badges survive broken streaks.
@@ -129,3 +129,7 @@ The local server is loopback-only by default. It does not open the computer to t
 The Daily result has a distinct message for each winning guess count and an encouraging loss message. A second line reacts to the round’s letter pattern. The result highlights achievements first earned by that Daily and offers Play Unlimited, View stats and Achievements; the definition still appears automatically.
 
 Sea of Red (Sea of Green in the green palette) keeps the existing no-misplaced-letters achievement and its history. Three additional pattern badges reward an all-misplaced opening followed by a win, an entirely absent opening followed immediately by a win, and a reversed-answer opening followed by a win. They use duplicate-aware feedback and saved Daily history, including historical unlock dates. Unlimited and Quickfire do not earn these badges.
+
+## Dot placeholders
+
+The on-screen QWERTY/AZERTY keyboards and physical keyboard accept a period (.) as a blank in a working guess, in every mode. Pasting preserves dots and accents are still normalized. Dots occupy a tile and can be removed with Backspace. Any guess containing a dot is rejected without using an attempt; replace all dots with letters before submitting.

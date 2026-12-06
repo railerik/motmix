@@ -21,3 +21,5 @@ body.reduce-motion *,body.reduce-motion *:before,body.reduce-motion *:after{anim
 @media(max-width:360px){.achievement-grid{grid-template-columns:1fr}.achievement-description{min-height:0}}
 
 .result-flavor{color:var(--accent);font-size:13px;line-height:1.6;margin:0 0 18px;padding:11px 13px;background:#ffcb6609;border-left:2px solid var(--accent);border-radius:0 7px 7px 0}.result-actions{margin:18px 0}.result-actions .button{flex:1;white-space:normal;min-height:44px}.result-achievements{margin:22px 0}.result-achievements>h3{font-size:13px;margin:0 0 12px;color:var(--accent)}.result-badge-list{display:grid;gap:8px}.result-badge{display:flex;align-items:center;gap:12px;padding:12px}.result-badge .achievement-icon{width:34px;height:34px}.result-badge h4{font-size:13px;line-height:1.5;margin:0 0 3px}.result-badge h4 .achievement-tier{margin-left:6px;white-space:nowrap}.result-badge p{font-size:12px;line-height:1.5;color:var(--muted);margin:0}@media(max-width:420px){.result-actions .button:first-child{flex-basis:100%}.result-actions .button{font-size:12px}}
+
+.key.placeholder-key{font-size:24px}.tile.placeholder span{color:var(--muted)}
