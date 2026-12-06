@@ -63,3 +63,14 @@ Assessment: suitable for a small public beta after publishing and checking the a
 - Rebuilt the standalone game (9.29 MiB), passed its JavaScript syntax check, and verified all 21 offline assets exist. Dictionary growth increases the initial download and memory use; actual phone hardware remains a player check.
 - Retained full upstream licenses and documented pinned source archives, hashes and reproducible extraction steps. The MPL French supplement remains separate from Lexique-derived data.
 - Verification used a separate local origin; published player progress was not touched. Task server PID 17624 was stopped, and the QA tab was closed. Screenshot: deliverables/accepted-guesses.jpg on D:.
+
+## Five-minute Quickfire — 5 December 2026
+
+- Quickfire now uses a fixed five-minute round, familiar 6–8-letter answers and fixed first/last letters at every length. Three lives and six guesses per word remain.
+- Both hints appear in every unplayed row and on the keyboard. Middle-letter input, full-word typing, backspace and whole-word paste respect the fixed ends. Invalid pasted end letters do not consume an attempt.
+- All 35 automated tests pass, including seven new checks for the exact five-minute deadline and background time gaps, real bilingual pool lengths, six-letter hints, validation, draft/paste assembly and duplicate-letter scoring. Daily and Unlimited hint rules are also checked.
+- Browser playthrough: started at 05:00; entered CAUTION using only its middle letters, then typed CAPTAIN in full to solve and advance. The next six-letter puzzle displayed both hints; incorrect pasted ending MARBLY was rejected and MARBLE was accepted. Three skips consumed three lives and opened a recap with the score and five-minute duration. Daily statistics stayed unchanged.
+- Verified English and French rule text. With the task-owned server stopped, the app reloaded from cache and started a French six-letter round at 05:00; DANSER was accepted offline. No browser errors were recorded. Timer expiry is covered by the automated clock checks; this pass did not wait out a full five-minute browser round.
+- Rebuilt the standalone game and syntax-checked its embedded module. All 22 offline assets exist, including the new Quickfire module. Five-minute best scores are preserved by backup restore while old-duration records remain separate.
+- Answer dictionaries and the frozen Daily calendar were not changed. Player storage keys and existing Daily/Unlimited saves were preserved. QA used a separate origin; server PID 11080 was stopped and the test tab closed.
+- Screenshot: deliverables/quickfire-check.jpg on D:. The temporary C: screenshot was copied, hash-verified and removed.

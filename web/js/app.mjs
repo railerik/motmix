@@ -1,5 +1,6 @@
-import {normalize,createGuessDictionaries,easternDay,nextReset,scoreGuess,createGame,prefixFor,applyGuess,keyboardMarks,calculateStats,expireRecords} from "./engine.mjs";
+import {normalize,createGuessDictionaries,easternDay,nextReset,scoreGuess,createGame,prefixFor,suffixFor,draftLimitFor,guessFromDraft,draftFromPaste,applyGuess,keyboardMarks,calculateStats,expireRecords} from "./engine.mjs";
 import {playablePool,choosePractice,puzzleFromCalendar} from "./selection.mjs";
+import {createQuickRound,quickfirePool,quickSecondsLeft} from "./quickfire.mjs";
 import {copy} from "./i18n.mjs";
 import {createDialogs} from "./dialogs.mjs";
 const $=id=>document.getElementById(id);
@@ -7,7 +8,7 @@ const STORAGE="motmix.v1";
 const defaults=()=>({version:1,settings:{ui:"en",theme:"classic",keyboard:"qwerty",sound:false,motion:false},daily:{},practice:null,history:[],practiceCount:0,quickBest:{}});
 function readState(){try{const raw=JSON.parse(localStorage.getItem(STORAGE)||"null");if(raw?.version===1)return {...defaults(),...raw,settings:{...defaults().settings,...raw.settings}};}catch{}return defaults();}
 let state=readState(),entries=[],lookup=new Map(),accepted={fr:new Set(),en:new Set()},calendar,day=easternDay(),daily=null,mode="daily",draft="",prefixSkipped=false,busy=false,ready=false,revealRow=-1,resetAt=nextReset(),timerId,toastTimer,installEvent;
-let quick={active:false,game:null,history:[],words:[],lives:3,score:0,deadline:0,duration:180,language:"mixed",reason:"time"};
+let quick={...createQuickRound(),active:false};
 const t=(key,params={})=>{let text=copy[state.settings.ui]?.[key]??copy.en[key]??key;for(const[k,v]of Object.entries(params))text=text.replaceAll("{"+k+"}",v);return text;};
 const game=()=>mode==="daily"?daily:mode==="unlimited"?state.practice:quick.game;
 const entryFor=g=>g?lookup.get(g.lang+":"+g.answer):null;
@@ -39,15 +40,16 @@ function renderBoard(){
  const g=game(),answer=g?.answer||"MOTMIX",len=answer.length;
  const board=$("board");board.style.setProperty("--cols",len);board.classList.toggle("long",len>=9);board.innerHTML="";
  board.setAttribute("aria-label",t(mode)+" · "+len+" "+t("letters"));
- const past=g?.guesses||[],rowNow=past.length,prefix=g?prefixFor(g):"";
+ const past=g?.guesses||[],rowNow=past.length,prefix=g?prefixFor(g):"",suffix=g?suffixFor(g):"";
  for(let row=0;row<6;row++){
   const letters=past[row]||(row===rowNow&&g?.status==="playing"?draft:prefix);
   const marks=past[row]?scoreGuess(answer,past[row]):null;
   for(let col=0;col<len;col++){
    const tile=document.createElement("div");tile.className="tile";tile.setAttribute("role","gridcell");
-   const letter=letters[col]||"";const span=document.createElement("span");span.textContent=letter;tile.append(span);
+   const given=col===0?prefix:col===len-1?suffix:"";
+   const letter=marks?letters[col]:given||letters[col]||"";const span=document.createElement("span");span.textContent=letter;tile.append(span);
    if(marks){tile.classList.add(marks[col]);tile.setAttribute("aria-label",letter+" · "+t(marks[col]));}
-   else {if(row>rowNow||g?.status!=="playing")tile.classList.add("future");if(letter)tile.classList.add("filled");if(col===0&&prefix)tile.classList.add("given");if(row===rowNow&&col===Math.min(draft.length,len-1)&&g?.status==="playing")tile.classList.add("current");tile.setAttribute("aria-label",(row+1)+", "+(col+1)+(letter?": "+letter:""));}
+   else {if(row>rowNow||g?.status!=="playing")tile.classList.add("future");if(letter)tile.classList.add("filled");if(given)tile.classList.add("given");if(row===rowNow&&col===Math.min(draft.length,g?draftLimitFor(g)-1:len-1)&&g?.status==="playing")tile.classList.add("current");tile.setAttribute("aria-label",(row+1)+", "+(col+1)+(letter?": "+letter:""));}
    if(row===revealRow&&!state.settings.motion&&mode!=="quickfire"){tile.classList.add("reveal");tile.style.setProperty("--i",col);}
    board.append(tile);
   }
@@ -76,10 +78,10 @@ function render(){
  $("game-title").textContent=t(mode+"Title");$("game-description").textContent=t(mode+"Description");
  $("puzzle-date").textContent=mode==="daily"?new Intl.DateTimeFormat(state.settings.ui==="fr"?"fr-CA":"en-CA",{weekday:"long",month:"long",day:"numeric",timeZone:"America/New_York"}).format(new Date(day+"T17:00:00Z")):t(mode==="unlimited"?"practiceEyebrow":"quickEyebrow");
  $("practice-options").hidden=mode!=="unlimited";$("quick-options").hidden=mode!=="quickfire";$("quick-hud").hidden=mode!=="quickfire";
- $("quick-cover").hidden=mode!=="quickfire"||quick.active;$("quick-start").disabled=quick.active;$("quick-lang").disabled=quick.active;$("quick-duration").disabled=quick.active;
+ $("quick-cover").hidden=mode!=="quickfire"||quick.active;$("quick-start").disabled=quick.active;$("quick-lang").disabled=quick.active;
  $("quick-skip").hidden=mode!=="quickfire"||!quick.active;
  const g=game();$("word-language").textContent=g?(g.lang==="fr"?"FRANÇAIS":"ENGLISH"):"FR / EN";$("word-length").textContent=g?g.answer.length+" "+t("letters"):"";
- $("attempt-meta").textContent=g?g.guesses.length+" / 6 "+t("attempts"):"";$("hint-rule").textContent=g?t(g.answer.length>=7?"firstHint":"shortHint"):"";
+ $("attempt-meta").textContent=g?g.guesses.length+" / 6 "+t("attempts"):"";$("hint-rule").textContent=g?t(suffixFor(g)?"endsHint":g.answer.length>=7?"firstHint":"shortHint"):"";
  renderBoard();renderKeyboard();renderSidebar();tick();
  if(!daily&&mode==="daily")message("calendarEnd");
 }
@@ -103,7 +105,7 @@ function keyInput(key){
  if(mode==="quickfire"&&Date.now()>=quick.deadline){endQuick("time");return;}
  if(key==="Enter"){submit();return;}
  if(key==="Backspace"){if(draft.length>prefixFor(g).length)draft=draft.slice(0,-1);renderBoard();message("");return;}
- const letter=normalize(key);if(letter.length!==1||draft.length>=g.answer.length)return;
+ const letter=normalize(key);if(letter.length!==1||draft.length>=draftLimitFor(g))return;
  const prefix=prefixFor(g);
  if(prefix&&draft===prefix&&!prefixSkipped&&letter===prefix){prefixSkipped=true;return;}
  prefixSkipped=true;draft+=letter;message("");renderBoard();
@@ -113,8 +115,8 @@ function beep(won=false){
  try{const AudioContext=window.AudioContext||window.webkitAudioContext;const ctx=new AudioContext();const oscillator=ctx.createOscillator(),gain=ctx.createGain();oscillator.connect(gain);gain.connect(ctx.destination);oscillator.frequency.value=won?660:430;gain.gain.setValueAtTime(.035,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.12);oscillator.start();oscillator.stop(ctx.currentTime+.13);oscillator.onended=()=>ctx.close();}catch{}
 }
 async function submit(){
- const g=game(),result=applyGuess(g,draft,accepted[g.lang]);
- if(result.error){message(result.error+"Error",{n:g.answer.length,letter:prefixFor(g)},true);$("board").classList.remove("shake");void $("board").offsetWidth;$("board").classList.add("shake");return;}
+ const g=game(),result=applyGuess(g,guessFromDraft(g,draft),accepted[g.lang]);
+ if(result.error){message(result.error+"Error",{n:g.answer.length,letter:result.error==="last"?suffixFor(g):prefixFor(g)},true);$("board").classList.remove("shake");void $("board").offsetWidth;$("board").classList.add("shake");return;}
  busy=true;persistGame(result.game);revealRow=result.game.guesses.length-1;message("");beep(result.game.status==="won");render();
  const reduced=state.settings.motion||matchMedia("(prefers-reduced-motion: reduce)").matches;
  const delay=mode==="quickfire"?0:reduced?0:g.answer.length*95+300;
@@ -128,14 +130,14 @@ async function submit(){
  }else{render();if(result.game.status!=="playing")dialogs.result(result.game,mode);}
 }
 function nextQuick(){
- const pool=entries.filter(e=>e.difficulty!=="discovery"&&normalize(e.word).length<=8);
+ const pool=quickfirePool(entries);
  const chosen=choosePractice(pool,{language:quick.language,history:quick.history,count:0,exclude:daily?[daily.answer]:[]});
  if(!chosen){endQuick("pool");return;}
- quick.game=createGame(chosen);quick.history.push({word:normalize(chosen.word),difficulty:chosen.difficulty});setDraft();message("");render();
+ quick.game=createGame(chosen,{hintMode:"ends"});quick.history.push({word:normalize(chosen.word),difficulty:chosen.difficulty});setDraft();message("");render();
 }
 function startQuick(){
  if(!ready||quick.active)return;
- quick={active:true,game:null,history:[],words:[],lives:3,score:0,duration:Number($("quick-duration").value),language:$("quick-lang").value,reason:"time",deadline:Date.now()+Number($("quick-duration").value)*1000};
+ quick=createQuickRound($("quick-lang").value);
  nextQuick();
 }
 function recordQuick(outcome){if(quick.game)quick.words.push({entry:entryFor(quick.game),outcome,guesses:quick.game.guesses.length});}
@@ -150,7 +152,7 @@ function tick(){
  const now=Date.now();$("reset-countdown").textContent=formatTime((resetAt-now)/1000,true);
  if(ready&&easternDay(new Date(now))!==day){day=easternDay(new Date(now));resetAt=nextReset(new Date(now));syncDaily();save();if(mode==="daily"){setDraft();$("modal").close();renderBoard();renderKeyboard();}toast(t("newDay"));render();}
  if(mode==="quickfire"){
-  const remaining=quick.active?Math.max(0,(quick.deadline-now)/1000):Number($("quick-duration").value);
+  const remaining=quickSecondsLeft(quick,now);
   $("quick-time").textContent=formatTime(remaining);$("quick-time").classList.toggle("urgent",quick.active&&remaining<=15);$("quick-lives").textContent=Array.from({length:3},(_,i)=>i<quick.lives?"♥":"♡").join(" ");$("quick-lives").setAttribute("aria-label",quick.lives+" "+t("lives"));$("quick-score").textContent=quick.score+" "+t("words");
   if(quick.active&&remaining<=0)endQuick("time");
  }
@@ -177,7 +179,7 @@ const dialogs=createDialogs({
    if(validGame(raw.practice))clean.practice=raw.practice;
    if(Array.isArray(raw.history))clean.history=raw.history.filter(h=>h&&typeof h.word==="string"&&/^[A-Z]{5,12}$/.test(h.word)).slice(-1000).map(h=>({word:h.word,difficulty:h.difficulty==="discovery"?"discovery":"familiar",lang:h.lang==="fr"?"fr":"en"}));
    clean.practiceCount=Math.max(clean.history.length,Number.isSafeInteger(raw.practiceCount)&&raw.practiceCount>=0?raw.practiceCount:0);
-   for(const[k,v]of Object.entries(raw.quickBest||{}))if(/^(mixed|en|fr):(60|120|180)$/.test(k)&&Number.isSafeInteger(v)&&v>=0)clean.quickBest[k]=v;
+   for(const[k,v]of Object.entries(raw.quickBest||{}))if(/^(mixed|en|fr):(60|120|180|300)$/.test(k)&&Number.isSafeInteger(v)&&v>=0)clean.quickBest[k]=v;
    state=clean;syncDaily();save();setDraft();render();toast(t("restored"));return true;
   }catch{toast(t("badBackup"));return false;}
  }
@@ -192,7 +194,11 @@ document.addEventListener("paste",event=>{
  if($("modal").open||busy||!ready)return;
  const g=game();if(!g||g.status!=="playing"||(mode==="quickfire"&&!quick.active))return;
  const word=normalize(event.clipboardData.getData("text"));if(!word)return;
- event.preventDefault();const prefix=prefixFor(g);draft=(prefix&&!word.startsWith(prefix)?prefix+word:word).slice(0,g.answer.length);prefixSkipped=true;message("");renderBoard();
+ event.preventDefault();
+ if(mode==="quickfire"&&Date.now()>=quick.deadline){endQuick("time");return;}
+ const pasted=draftFromPaste(g,word);
+ if(pasted.error){message(pasted.error+"Error",{n:g.answer.length,letter:pasted.error==="last"?suffixFor(g):prefixFor(g)},true);return;}
+ draft=pasted.draft;prefixSkipped=true;message("");renderBoard();
 });
 document.querySelectorAll("[data-mode]").forEach(button=>button.addEventListener("click",()=>switchMode(button.dataset.mode)));
 $("ui-language").addEventListener("click",()=>{state.settings.ui=state.settings.ui==="en"?"fr":"en";save();render();});
@@ -206,7 +212,6 @@ $("new-practice").addEventListener("click",()=>{
  if(state.practice?.status==="playing"&&state.practice.guesses.length)dialogs.confirm(t("confirmNew"),t("confirmNewNote"),t("startNew"),pickPractice);else pickPractice();
 });
 $("quick-start").addEventListener("click",startQuick);
-$("quick-duration").addEventListener("change",tick);
 $("quick-skip").addEventListener("click",skipQuick);
 $("close-modal").addEventListener("click",()=>dialogs.close());
 $("modal").addEventListener("click",event=>{if(event.target===$("modal")){const r=$("modal").getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialogs.close();}});

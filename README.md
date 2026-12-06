@@ -59,13 +59,13 @@ Preserve released Daily calendar dates. Keep the storage key and save format com
 - Answers use singular/base forms; all French infinitives are eligible, including FINIR and PRENDRE.
 - Answers exclude ordinary plural inflections, conjugations and participles. Inherently plural nouns such as OBSÈQUES and SCISSORS are eligible.
 - French words ending in accented É are excluded as answers, including LIBERTÉ. They remain valid guesses.
-- Guesses use a separate broad dictionary: plurals, conjugations, participles and other dictionary forms are allowed, even when they cannot be answers. The puzzle language, exact length and revealed first letter still apply.
+- Guesses use a separate broad dictionary: plurals, conjugations, participles and other dictionary forms are allowed, even when they cannot be answers. The puzzle language, exact length and revealed letters still apply.
 - Accents are folded for typing; proper spelling is shown after the round. A spelling with an independent eligible noun sense can still be accepted even if it also matches a verb form: FORCE as a noun is one example.
 - Incorrect lengths, invalid words and repeat guesses do not consume attempts.
 - Duplicate-letter feedback accounts for the number of occurrences in the answer.
 - The answer and definition open automatically after a win or loss. There are no Result & definition or Share result buttons. Quickfire collects definitions in its end-of-round recap.
 - Unlimited: French, English or mixed, lengths 5–12.
-- Quickfire: 1, 2 or 3 minutes, three lives, six tries per word, 5–8-letter familiar answers. A failure or skip loses a life. The timer continues when the tab is backgrounded. No long tile animation consumes round time.
+- Quickfire: five minutes, three lives, six tries per word, 6–8-letter familiar answers. The first and last letters are given and fixed; type the middle letters or the full word. A failure or skip loses a life. The timer continues when the tab is backgrounded. No long tile animation consumes round time.
 - Daily stats include win rate, average guesses **on wins**, streaks and guess distribution. Practice and Quickfire do not change them.
 - Missing a day or losing breaks the streak. A started unfinished Daily expires as a loss at the next Eastern midnight.
 - Statistics includes an Achievements tab with 20 Daily-only badges, bronze/silver/gold/platinum tiers, locked previews, milestone progress and the first unlock date. Dates are reconstructed from saved Daily history (Eastern calendar dates), so existing games and backups receive credit. Earned badges survive broken streaks.
